@@ -14,6 +14,101 @@
 * {
     box-sizing: border-box;
 }
+    /* Tabbed Navigation */
+
+.tab-section {
+    margin-top: 35px;
+    width: 100%;
+}
+
+.tab-divider {
+    color: #F48CB8;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.tab-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.tab-button {
+    padding: 12px 4px;
+    border: 1px solid #F48CB8;
+    border-radius: 8px;
+    background: rgba(20, 0, 10, 0.65);
+    color: #F48CB8;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.tab-button:hover {
+    background: #DB3E8850;
+    box-shadow: 0 0 15px #DB3E88;
+}
+
+.tab-button.active {
+    background: #F48CB8;
+    color: #190910;
+    box-shadow: 0 0 15px #DB3E88;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    border: 1px solid #F48CB8;
+    border-radius: 12px;
+    background: rgba(20, 0, 10, 0.75);
+    backdrop-filter: blur(8px);
+    color: #F8C2D9;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 14px;
+    line-height: 1.9;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.tab-content.active {
+    display: block;
+    animation: tabFade 0.4s ease;
+}
+
+.tab-content h3 {
+    color: #F48CB8;
+    font-size: 20px;
+    text-shadow: 0 0 10px #DB3E88;
+}
+
+.tab-content strong {
+    color: #F48CB8;
+}
+
+.tab-content p {
+    margin: 15px 0;
+}
+
+@keyframes tabFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 380px) {
+    .tab-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
 
 body {
     margin: 0;
@@ -143,9 +238,166 @@ footer {
     <img class="icon-left" src="discord.png" alt="">
     </span>Discord</span>
     </a>
+
+    <div class="tab-section">
+
+    <div class="tab-divider">
+        • ── ♱ ⋆ ☾ ⋆ ♱ ── •
+    </div>
+
+    <!-- Navigation Buttons -->
+
+    <div class="tab-buttons">
+
+        <button type="button" class="tab-button active"
+            onclick="openTab(event, 'about')">
+            About Me
+        </button>
+
+        <button type="button" class="tab-button"
+            onclick="openTab(event, 'socials')">
+            Socials
+        </button>
+
+        <button type="button" class="tab-button"
+            onclick="openTab(event, 'rules')">
+            Rules
+        </button>
+
+        <button type="button" class="tab-button"
+            onclick="openTab(event, 'faq')">
+            FAQ
+        </button>
+
+    </div>
+
+
+    <!-- ABOUT ME -->
+
+    <div id="about" class="tab-content active">
+
+        <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
+
+        <h3>୨୧ Welcome to my little haunt ୨୧</h3>
+
+        <p>Hello, little ghosties! ♡ I'm Bunnii!</p>
+
+        <p>I'm a creepy-cute cozy streamer who loves gaming, meeting new souls, and making unforgettable memories.</p>
+
+        <p>My goal is to create a little haunted hideout where everyone can feel welcome, be themselves, make friends, and escape reality for a while. ♡</p>
+
+        <p>So grab your favorite plushie, get comfy, and enjoy the chaos.</p>
+
+        <p>Once you enter, you might never want to leave...</p>
+
+        <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
+
+    </div>
+
+
+    <!-- SOCIALS -->
+
+    <div id="socials" class="tab-content">
+
+        <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
+
+        <h3>୨୧ Bunnii's Socials ୨୧</h3>
+
+        <p>Want to keep haunting me even when I'm not live? Follow me into my other little corners of the internet! ♡</p>
+
+        <p><strong>♱ Follow Along</strong> — Keep up with my latest updates, chaotic moments, and little adventures beyond the stream.</p>
+
+        <p><strong>♱ Join Bunnii's Haunted Hideout</strong> — A cozy little haunt where you can meet other ghosties, make friends, share laughs, and stay updated on streams, community events, and giveaways.</p>
+
+        <p><strong>♱ Find Me Everywhere</strong> — Simply click the social media buttons above to discover all my socials and find your invitation to our haunted little community. ♡</p>
+
+        <p>𓆩♡𓆪 Let's make memories that'll haunt us forever.</p>
+
+        <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
+
+    </div>
+
+
+    <!-- RULES -->
+
+    <div id="rules" class="tab-content">
+
+        <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
+
+        <h3>୨୧ Rules of the Haunted Hideout ୨୧</h3>
+
+        <p><strong>♱ No Spamming</strong> — Don't summon unnecessary chaos by flooding the chat with repeated messages, excessive caps, or unnecessary links.</p>
+
+        <p><strong>♱ Be Kind &amp; Respectful</strong> — Treat every little ghostie with kindness. Bullying, harassment, discrimination, and hateful behavior will not be tolerated.</p>
+
+        <p><strong>♱ No Backseat Gaming</strong> — Let Bunnii wander through her own adventures! Helpful tips are welcome, but please avoid spoilers or telling me how to play unless I ask.</p>
+
+        <p><strong>♱ Respect Boundaries</strong> — Respect my privacy and the boundaries of other wandering souls. Our little haunt should be a safe and comfortable space for everyone.</p>
+
+        <p><strong>♱ Keep the Vibes Cozy</strong> — A little spooky chaos is always welcome, but unnecessary drama, arguments, and negativity belong outside the hideout.</p>
+
+        <p><strong>♱ Have Fun &amp; Get Comfy</strong> — Make some ghostie friends, share some laughs, and enjoy your stay in our haunted little sanctuary. ♡</p>
+
+        <p>𓆩♡𓆪 Stay spooky, be kind, and behave yourselves, little ghosties...</p>
+
+        <p>Or you might find yourself banished from the hideout. ☾</p>
+
+        <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
+
+    </div>
+
+
+    <!-- FAQ -->
+
+    <div id="faq" class="tab-content">
+
+        <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
+
+        <h3>୨୧ Get to Know Bunnii ୨୧</h3>
+
+        <p><strong>♱ How old are you?</strong> — I've been haunting this world for 30 years! ♡</p>
+
+        <p><strong>♱ Are you in a relationship?</strong> — Happily married to my favorite soul, for all eternity. ♡</p>
+
+        <p><strong>♱ Do you have any pets?</strong> — Yes! I'm a proud dog mama to my two little babies, Dory &amp; Gator.</p>
+
+        <p><strong>♱ What's your favorite animal?</strong> — Bunnies, of course! Especially the creepy-cute ones. ♡</p>
+
+        <p><strong>♱ What do you stream?</strong> — A variety of games filled with cozy vibes, chaotic moments, and unforgettable memories with my little ghosties.</p>
+
+        <p>𓆩♡𓆪 A little spooky, a little sweet, and always chaotic.</p>
+
+        <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
+
+    </div>
+
+</div>
+
+
+
+Step 3. Make the tabs work
     
     <footer>♡ HAUNTEDBUNNII ♡</footer>
 
 </div>
+    <script>
+function openTab(event, tabName) {
+
+    document.querySelectorAll('.tab-content')
+        .forEach(panel => {
+            panel.classList.remove('active');
+        });
+
+    document.querySelectorAll('.tab-button')
+        .forEach(button => {
+            button.classList.remove('active');
+        });
+
+    document.getElementById(tabName)
+        .classList.add('active');
+
+    event.currentTarget.classList.add('active');
+}
+</script>
 </body>
 </html>
