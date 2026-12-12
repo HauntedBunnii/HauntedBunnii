@@ -1,16 +1,17 @@
-## Hi there 👋
+<img width="320" height="150" alt="aboutme" src="https://github.com/user-attachments/assets/73705dc0-0c97-449b-9950-00f699ac1ff4" />
 
-<!--
-**HauntedBunnii/HauntedBunnii** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+• ── ♱ ⋆ ☾ ⋆ ♱ ── •
 
-Here are some ideas to get you started:
+୨୧ 𝑾𝒆𝒍𝒄𝒐𝒎𝒆 𝒕𝒐 𝒎𝒚 𝒍𝒊𝒕𝒕𝒍𝒆 𝒉𝒂𝒖𝒏𝒕 ୨୧
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+Hello, little ghosties! ♡ I'm Bunnii!
+
+I'm a creepy-cute cozy streamer who loves gaming, meeting new souls, and making unforgettable memories.
+
+My goal is to create a little haunted hideout where everyone can feel welcome, be themselves, make friends, and escape reality for a while. ♡
+
+So grab your favorite plushie, get comfy, and enjoy the chaos.
+
+Once you enter, you might never want to leave...
+
+• ── ♱ ⋆ ☾ ⋆ ♱ ── •
