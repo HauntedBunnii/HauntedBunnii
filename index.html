@@ -53,14 +53,30 @@ h1 {
     margin-bottom: 30px;
 }
 
+.link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    min-height: 75px;
+    padding: 10px 15px;
+    margin: 15px 0;
+    border: 1px solid var(--pink);
+    border-radius: 12px;
+    background: rgba(20, 0, 10, 0.5);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
 .link img {
-    position: absolute;
-    left: 10px;
+    position: static;
     width: 55px;
     height: 55px;
     object-fit: cover;
     border-radius: 50%;
-    transition: 0.3s;
 }
 
 .link:hover {
