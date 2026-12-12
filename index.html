@@ -203,7 +203,10 @@ footer {
     font-size: 24px;
 }
 /* Image navigation overrides */
-.tab-buttons { gap: 20px; }
+.tab-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
 .tab-button, .tab-button:hover, .tab-button.active {
     background: transparent;
     border: none;
