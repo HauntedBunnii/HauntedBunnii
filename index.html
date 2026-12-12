@@ -53,24 +53,24 @@ h1 {
     margin-bottom: 30px;
 }
 
-.link {
-    display: block;
-    padding: 17px;
-    margin: 15px 0;
-    border: 1px solid var(--pink);
-    border-radius: 12px;
-    background: #db3e8810;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
+.link img {
+    position: absolute;
+    left: 10px;
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 50%;
     transition: 0.3s;
 }
 
 .link:hover {
     background: var(--pink);
-    color: black;
     box-shadow: 0 0 25px var(--pink);
     transform: scale(1.04);
+}
+
+.link:hover img {
+    transform: scale(1.1);
 }
 
 footer {
@@ -90,13 +90,22 @@ footer {
 
     <p class="bio">Gamer | Content Creator</p>
 
-    <a class="link" href="https://www.twitch.tv/hauntedbunnii" target="_blank" rel="noopener noreferrer">Twitch</a>
+    <a class="link" href="https://www.twitch.tv/hauntedbunnii" target="_blank">
+    <img src="twitch.png" alt="">
+    Twitch
+</a>
 
     <a class="link" href="https://tiktok.com/@hauntedbunnii" target="_blank" rel="noopener noreferrer">TikTok</a>
 
-    <a class="link" href="https://www.instagram.com/hauntedbunnii_" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class="link" href="https://www.instagram.com/hauntedbunnii_" target="_blank">
+    <img src="instagram.png" alt="">
+    Instagram
+</a>
 
-    <a class="link" href="https://discord.gg/PTPppxP837" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a class="link" href="https://discord.gg/PTPppxP837" target="_blank">
+    <img src="discord.png" alt="">
+    Discord
+</a>
 
     <footer>♡ HAUNTEDBUNNII ♡</footer>
 
