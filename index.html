@@ -344,10 +344,16 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 #profile-message,#share-status{color:#F8C2D9;font:14px Arial,sans-serif;line-height:1.5;margin:8px auto;max-width:340px}
 #profile-message:empty,#share-status:empty{display:none}
 #profile-message:not(:empty){background:#290d1b;border:1px solid #DB3E88;border-radius:12px;padding:10px;box-shadow:0 0 12px #DB3E8860}
+.hb-label{overflow:hidden}.hb-label img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.hb-player{background:#180b15cc;border:1px solid #DB3E88;border-radius:18px;padding:12px;margin:12px 0;box-shadow:0 0 18px #db3e8833}.hb-player-heading{color:#F48CB8;margin:8px 0 12px}.hb-player iframe{display:block;max-width:100%}
 </style>
 <style>
 .haunt-clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.haunt-clocks>div{background:#210b17;border:1px solid #DB3E88;border-radius:12px;padding:10px 4px;display:grid;gap:5px;color:#F8C2D9}.haunt-clocks time{font-size:clamp(16px,4vw,23px);font-weight:bold;font-variant-numeric:tabular-nums}.haunt-clocks small{overflow-wrap:anywhere}
 #mobile-menu[hidden]{display:none!important}@media(max-width:700px){.mobile-haunt-nav{backdrop-filter:blur(12px);box-shadow:0 -4px 20px #DB3E8833}.mobile-haunt-nav>a,.mobile-haunt-nav>button{min-height:48px;border-radius:10px}.mobile-haunt-nav>button{background:none;border:0;color:#F8C2D9;font:11px Arial;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center}.mobile-haunt-nav [aria-current="location"],#mobile-more[aria-expanded="true"]{background:#DB3E8833;color:#fff}#mobile-menu{position:absolute;bottom:100%;right:8px;width:min(240px,90vw);background:#210b17;border:1px solid #DB3E88;border-radius:14px;padding:8px;box-shadow:0 0 18px #DB3E8855}#mobile-menu a{font-size:14px;min-height:44px}body{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}.mobile-haunt-nav :focus-visible{outline:2px solid #F48CB8;outline-offset:-2px}}
+</style>
+
+<style>
+.hb-turntable{position:relative;width:min(280px,90%);aspect-ratio:1.25;margin:18px auto;background:linear-gradient(145deg,#54203c,#180b15);border:2px solid #DB3E88;border-radius:18px;box-shadow:0 0 22px #db3e8866;display:grid;place-items:center;overflow:hidden}.hb-record{width:72%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#130b14 0 3px,#422035 4px 5px);border:2px solid #F48CB8;display:grid;place-items:center;animation:hb-spin 9s linear infinite;box-shadow:0 0 12px #000}.hb-label{width:38%;aspect-ratio:1;border-radius:50%;background:#DB3E88;display:grid;place-items:center;border:2px solid #F8C2D9}.hb-label svg{width:80%;height:80%}.hb-arm{position:absolute;right:8%;top:12%;width:5px;height:57%;background:#F8C2D9;transform:rotate(24deg);transform-origin:top;border-radius:5px;box-shadow:0 0 7px #DB3E88}.hb-arm:before{content:'';position:absolute;top:-5px;left:-5px;width:15px;height:15px;background:#DB3E88;border-radius:50%}.hb-arm:after{content:'';position:absolute;bottom:0;left:-3px;width:11px;height:18px;background:#DB3E88;border-radius:3px}.hb-eq{display:flex;align-items:center;justify-content:center;gap:5px;height:44px;margin:8px auto 18px}.hb-eq i{width:7px;height:36px;border-radius:6px;background:linear-gradient(#F8C2D9,#DB3E88);box-shadow:0 0 9px #DB3E88;animation:hb-beat .9s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes hb-spin{to{transform:rotate(360deg)}}@keyframes hb-beat{from{transform:scaleY(.18)}to{transform:scaleY(1)}}body.effects-off .hb-record,body.effects-off .hb-eq i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.hb-record,.hb-eq i{animation:none!important}}
 </style>
 </head>
 
@@ -419,7 +425,12 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
     <section class="haunt-card" id="birthday"><h2>♡ Bunnii’s Birthday ♡</h2><p id="birthday-countdown">Counting down to August 20…</p><p id="birthday-date"></p></section>
     <div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
     <section class="haunt-card" id="melodies"><h2>♱ Haunted Melodies ♱</h2>
-        <iframe title="HauntedBunnii Spotify playlist" style="border:0;border-radius:12px;width:100%;" src="https://open.spotify.com/embed/playlist/0s54WgnJLDM5rYI1bOdC1a?theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<div class="hb-player"><div class="hb-turntable" aria-hidden="true"><div class="hb-record"><div class="hb-label"><img src="profile.png" alt="" draggable="false"></div></div><div class="hb-arm"></div></div>
+<div class="hb-eq" aria-hidden="true"><i style="--d:-0.00s"></i><i style="--d:-0.37s"></i><i style="--d:-0.74s"></i><i style="--d:-0.21s"></i><i style="--d:-0.58s"></i><i style="--d:-0.05s"></i><i style="--d:-0.42s"></i><i style="--d:-0.79s"></i><i style="--d:-0.26s"></i><i style="--d:-0.63s"></i><i style="--d:-0.10s"></i><i style="--d:-0.47s"></i><i style="--d:-0.84s"></i><i style="--d:-0.31s"></i><i style="--d:-0.68s"></i><i style="--d:-0.15s"></i><i style="--d:-0.52s"></i></div>
+
+
+        <h3 class="hb-player-heading">♫ Now Playing ♫</h3>
+        <iframe title="HauntedBunnii Spotify playlist and playback controls" style="border:0;border-radius:12px;width:100%;" src="https://open.spotify.com/embed/playlist/0s54WgnJLDM5rYI1bOdC1a?theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
         <p><small>♡ Get cozy and enjoy the music ♡</small></p>
         <a href="https://open.spotify.com/playlist/0s54WgnJLDM5rYI1bOdC1a" target="_blank" rel="noopener noreferrer" style="color:#F48CB8">Open playlist in Spotify ↗</a>
     </section>
@@ -668,5 +679,6 @@ const links=[...nav.querySelectorAll('a')];function active(){let current=links[0
 // ANALYTICS SETUP: replace the placeholder with your own Google Analytics 4 measurement ID.
 (()=>{const measurementId='G-XXXXXXXXXX';if(measurementId==='G-XXXXXXXXXX'||!/^G-[A-Z0-9]+$/.test(measurementId))return;if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config',measurementId,{allow_google_signals:false,allow_ad_personalization_signals:false});const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(measurementId);document.head.append(script);})();
 </script>
+
 </body>
 </html>
