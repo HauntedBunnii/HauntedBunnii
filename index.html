@@ -335,7 +335,7 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 @keyframes neonBunnii{from{text-shadow:0 0 5px #F48CB8,0 0 12px #DB3E88}to{text-shadow:0 0 8px #F8C2D9,0 0 20px #DB3E88,0 0 32px #DB3E88}}
 @media(hover:hover) and (pointer:fine){.container .link:hover{transform:perspective(700px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-3px) scale(1.025);transition:transform .15s ease-out,box-shadow .3s;box-shadow:0 12px 25px #DB3E8855}}
 #haunt-butterflies{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.haunt-butterfly{position:absolute;left:-70px;top:var(--top);width:44px;height:44px;animation:butterflyFlight var(--duration) linear infinite;animation-delay:var(--delay);filter:drop-shadow(0 0 7px #DB3E88)}.haunt-butterfly svg{width:100%;height:100%;animation:wingFlutter .65s ease-in-out infinite alternate}@keyframes wingFlutter{to{transform:scaleX(.45)}}@keyframes butterflyFlight{0%{transform:translate(0,0) rotate(-15deg)}25%{transform:translate(30vw,-55px) rotate(15deg)}50%{transform:translate(55vw,35px) rotate(-12deg)}75%{transform:translate(80vw,-65px) rotate(12deg)}100%{transform:translate(calc(100vw + 100px),0)}}
-.effects-off #haunt-butterflies{display:none}.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game-tile{margin:0;border:1px solid #DB3E88;border-radius:12px;padding:8px;background:#351426}.game-tile img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}.game-tile img[hidden]{display:none}.game-cover-placeholder{aspect-ratio:3/4;display:grid;place-content:center;color:#F48CB8;font:36px Arial;background:#210b17;border-radius:8px}.game-tile figcaption{font-size:13px;margin-top:8px}
+.effects-off #haunt-butterflies{display:none}
 @media(prefers-reduced-motion:reduce){#home h1{animation:none}#haunt-butterflies{display:none}.container .link:hover{transform:none!important}body{background-position:center}}
 </style>
 </head>
@@ -410,14 +410,6 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
         <p><small>♡ Get cozy and enjoy the music ♡</small></p>
         <a href="https://open.spotify.com/playlist/0s54WgnJLDM5rYI1bOdC1a" target="_blank" rel="noopener noreferrer" style="color:#F48CB8">Open playlist in Spotify ↗</a>
     </section>
-<div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
-<section class="haunt-card" id="favorite-games"><h2>♡ Favorite Games ♡</h2><div class="game-grid">
-<!-- Replace the game names below and upload matching game cover JPGs. -->
-<figure class="game-tile"><div class="game-cover-placeholder">♱</div><img src="game1.jpg" alt="Favorite game 1 cover" hidden loading="lazy" onload="this.hidden=false;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"><figcaption>Favorite game 1</figcaption></figure>
-<figure class="game-tile"><div class="game-cover-placeholder">♱</div><img src="game2.jpg" alt="Favorite game 2 cover" hidden loading="lazy" onload="this.hidden=false;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"><figcaption>Favorite game 2</figcaption></figure>
-<figure class="game-tile"><div class="game-cover-placeholder">♱</div><img src="game3.jpg" alt="Favorite game 3 cover" hidden loading="lazy" onload="this.hidden=false;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"><figcaption>Favorite game 3</figcaption></figure>
-<figure class="game-tile"><div class="game-cover-placeholder">♱</div><img src="game4.jpg" alt="Favorite game 4 cover" hidden loading="lazy" onload="this.hidden=false;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"><figcaption>Favorite game 4</figcaption></figure>
-</div></section>
     <div class="tab-section" id="info">
 
     <div class="tab-divider">
