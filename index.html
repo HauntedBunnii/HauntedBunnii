@@ -375,7 +375,10 @@ body.effects-off #haunt-weather{display:none!important}@media(prefers-reduced-mo
     <div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
 
     <section id="photos" class="haunt-card"><h2>♡ Meet Bunnii ♡</h2><div class="goth-photo" style="max-width:320px;margin:12px auto"><div class="photo-placeholder">♡<br>Selfie coming soon</div><img class="pet-photo" src="selfie.jpg" alt="Bunnii selfie" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"></div></section>
+    <div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
     <section class="haunt-card"><h2>♡ Dory &amp; Gator ♡</h2><div class="pet-gallery"><figure><div class="goth-photo"><div class="photo-placeholder">🐾<br>Photo coming soon</div><img class="pet-photo" src="dory.jpg" alt="Dory" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"></div><figcaption>Dory</figcaption></figure><figure><div class="goth-photo"><div class="photo-placeholder">🐾<br>Photo coming soon</div><img class="pet-photo" src="gator.jpg" alt="Gator" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"></div><figcaption>Gator</figcaption></figure></div></section>
+
+    <div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
 
     <section id="streams" class="stream-schedule" aria-labelledby="schedule-heading">
         <div aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
@@ -389,7 +392,9 @@ body.effects-off #haunt-weather{display:none!important}@media(prefers-reduced-mo
         <div aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
     </section>
 
+    <div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
     <section class="haunt-card" id="birthday"><h2>♡ Bunnii’s Birthday ♡</h2><p id="birthday-countdown">Counting down to August 20…</p><p id="birthday-date"></p></section>
+    <div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
     <section class="haunt-card"><h2>♱ Haunted Melodies ♱</h2>
         <iframe title="HauntedBunnii Spotify playlist" style="border:0;border-radius:12px;width:100%;" src="https://open.spotify.com/embed/playlist/0s54WgnJLDM5rYI1bOdC1a?theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         <p><small>♡ Get cozy and enjoy the music ♡</small></p>
@@ -602,3 +607,5 @@ function birthdayTick(){if(!birthdayMonth||!birthdayDay)return;const now=new Dat
 <script>
 (()=>{const weather=document.getElementById('haunt-weather'), bolt=document.getElementById('pink-lightning'), reduced=matchMedia('(prefers-reduced-motion: reduce)');if(reduced.matches)return;for(let i=0;i<22;i++){const p=document.createElement('span');p.className='rose-petal';p.style.cssText=`left:${Math.random()*100}%;--size:${12+Math.random()*13}px;--duration:${14+Math.random()*13}s;--delay:-${Math.random()*27}s`;weather.append(p)}function lightning(){if(!reduced.matches&&!document.hidden&&!document.body.classList.contains('effects-off')){bolt.classList.add('glow');setTimeout(()=>bolt.classList.remove('glow'),850)}setTimeout(lightning,16000+Math.random()*20000)}setTimeout(lightning,8000);})();
 </script>
+</body>
+</html>
