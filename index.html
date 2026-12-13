@@ -307,6 +307,27 @@ body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trai
 .mobile-haunt-nav{display:none}#birthday-countdown{font-size:20px;color:#F8C2D9;font-weight:bold}html{scroll-padding-top:30px}
 @media(max-width:700px){.mobile-haunt-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;justify-content:space-around;background:#210b17f5;border-top:1px solid #DB3E88;padding:8px 3px calc(8px + env(safe-area-inset-bottom));gap:2px}.mobile-haunt-nav a{color:#F8C2D9;text-decoration:none;font:11px Arial;display:flex;flex-direction:column;align-items:center;min-height:40px;justify-content:center;flex:1}.mobile-haunt-nav b{font-size:18px}body{padding-bottom:78px!important}#haunt-tools{bottom:calc(72px + env(safe-area-inset-bottom))}.goth-candle{bottom:90px;width:12px;height:35px;opacity:.65}.goth-candle:before{left:1px;width:10px;height:17px}.goth-candle.left{left:2px}.goth-candle.right{right:2px}.web-corner{width:65px;height:65px}.celestial-hang span{font-size:16px}.celestial-hang span:before{height:calc(var(--chain) * .55)}}
 @media(prefers-reduced-motion:reduce){.celestial-hang span,.web-corner,.goth-candle:before,.tab-divider{animation:none!important}}
+
+/* Double-size celestial decorations, corner webs and dividers */
+.celestial-hang span{font-size:48px}
+.celestial-hang span:before{height:calc(var(--chain) * 2);border-left-width:4px}
+.web-corner{width:220px;height:220px}
+.tab-divider{font-size:2em;line-height:1.3;overflow-wrap:anywhere}
+@media(max-width:700px){
+  .celestial-hang span{font-size:32px}
+  .celestial-hang span:before{height:calc(var(--chain) * 1.1)}
+  .web-corner{width:130px;height:130px}
+}
+
+/* Gothic scrollbar and atmospheric effects */
+html{scrollbar-color:#DB3E88 #190910;scrollbar-width:thin}
+::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:#190910;box-shadow:inset 0 0 5px #000}::-webkit-scrollbar-thumb{background:linear-gradient(#57152f,#DB3E88,#57152f);border:2px solid #190910;border-radius:12px}::-webkit-scrollbar-thumb:hover{background:#F48CB8}
+#haunt-weather{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.rose-petal{position:absolute;top:-50px;width:var(--size);height:calc(var(--size)*1.25);background:radial-gradient(ellipse at 30% 25%,#F8C2D9,#DB3E88 48%,#71163d 90%);border-radius:75% 15% 65% 35%;box-shadow:0 0 7px #DB3E8844;opacity:.65;animation:petalFall var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes petalFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}35%{transform:translate3d(45px,38vh,0) rotate(120deg)}70%{transform:translate3d(-30px,78vh,0) rotate(250deg)}100%{transform:translate3d(20px,115vh,0) rotate(360deg)}}
+#pink-lightning{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:drop-shadow(0 0 8px #DB3E88);transition:opacity .65s ease}#pink-lightning.glow{opacity:.32;transition:opacity .45s ease}
+.schedule-row.today-stream{background:linear-gradient(90deg,#DB3E8833,#DB3E8812);border-radius:8px;box-shadow:inset 3px 0 #F48CB8;padding-left:9px;padding-right:9px}.today-stream time{color:#F8C2D9;text-shadow:0 0 9px #DB3E88}.today-stream-label{display:block;color:#F8C2D9;font: bold 10px Arial;letter-spacing:1px;margin-top:5px}.today-stream-label[hidden]{display:none}
+body.effects-off #haunt-weather{display:none!important}@media(prefers-reduced-motion:reduce){#haunt-weather{display:none!important}}
 </style>
 </head>
 
@@ -315,6 +336,7 @@ body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trai
 <div id="haunt-loader" aria-hidden="true">☾ Entering the haunt… ♱</div>
 <div id="pink-fog" aria-hidden="true"></div>
 <div id="haunt-particles" aria-hidden="true"></div>
+<div id="haunt-weather" aria-hidden="true"><svg id="pink-lightning" viewBox="0 0 1000 1000" preserveAspectRatio="none"><g fill="none" stroke="#F48CB8" stroke-linejoin="round" stroke-linecap="round"><path stroke-width="2.5" d="M180 0 L145 105 215 155 160 240 230 315 185 430 M160 240 L80 280 45 365 M215 155 L290 205 320 280"/><path stroke-width="1.8" d="M850 0 L790 100 840 175 765 250 805 340 M840 175 L920 215 960 300"/></g></svg></div>
 <div id="haunt-tools"><div id="ghost-message" role="status" hidden></div><button class="haunt-control" id="ghost" aria-label="Talk to the ghost">👻</button><button class="haunt-control" id="back-top" aria-label="Back to top">🐇 ↑</button></div>
 <div class="container" id="home">
 
@@ -553,8 +575,9 @@ const localFmt=new Intl.DateTimeFormat(undefined,{weekday:'short',hour:'numeric'
 const localClockFmt=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',hour12:true});
 const localDayFmt=new Intl.DateTimeFormat(undefined,{weekday:'long'});
 function upcoming(now){const p=parts(new Date(now));const found=[];for(let i=0;i<8;i++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+i));const slot=slots.find(s=>s[0]===d.getUTCDay());if(slot){const t=eastern(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),slot[1],slot[2]);if(t>now)found.push({t,day:slot[0]});}}return found;}
-const rows=[...document.querySelectorAll('.schedule-row')];rows.forEach(r=>{const e=document.createElement('small');e.className='local-time';r.querySelector('span').append(e)});
-function tick(){const now=Date.now(), list=upcoming(now), next=list[0];if(!next)return;let n=Math.max(0,Math.ceil((next.t-now)/1000));const pad=v=>String(v).padStart(2,'0');$('countdown').textContent=`${pad(Math.floor(n/3600))}:${pad(Math.floor(n/60)%60)}:${pad(n%60)}`;$('next-local').textContent=localFmt.format(next.t)+' (your time)';rows.forEach((r,i)=>{const x=list.find(x=>x.day===slots[i][0]);if(x){const date=new Date(x.t);r.querySelector('.local-time').textContent=localFmt.format(x.t)+' local';r.querySelector('span').firstChild.textContent='♱ '+localDayFmt.format(date);const time=r.querySelector('time');time.textContent=localClockFmt.format(date);time.dateTime=date.toISOString();}});}tick();setInterval(tick,1000);
+function todaySlots(now){const p=parts(new Date(now)), local=new Date(now), found=new Map();for(let i=-2;i<=2;i++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+i));const slot=slots.find(s=>s[0]===d.getUTCDay());if(!slot)continue;const t=eastern(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),slot[1],slot[2]);const v=new Date(t);if(v.getFullYear()===local.getFullYear()&&v.getMonth()===local.getMonth()&&v.getDate()===local.getDate())found.set(slot[0],{t,day:slot[0]});}return found;}
+const rows=[...document.querySelectorAll('.schedule-row')];rows.forEach(r=>{const e=document.createElement('small');e.className='local-time';r.querySelector('span').append(e);const badge=document.createElement('small');badge.className='today-stream-label';badge.textContent='✦ TODAY’S STREAM';badge.hidden=true;r.querySelector('span').append(badge)});
+function tick(){const now=Date.now(), list=upcoming(now), next=list[0];if(!next)return;let n=Math.max(0,Math.ceil((next.t-now)/1000));const pad=v=>String(v).padStart(2,'0');$('countdown').textContent=`${pad(Math.floor(n/3600))}:${pad(Math.floor(n/60)%60)}:${pad(n%60)}`;$('next-local').textContent=localFmt.format(next.t)+' (your time)';const today=todaySlots(now);rows.forEach((r,i)=>{const current=today.get(slots[i][0]);r.classList.toggle('today-stream',!!current);r.querySelector('.today-stream-label').hidden=!current;const x=current||list.find(x=>x.day===slots[i][0]);if(x){const date=new Date(x.t);r.querySelector('.local-time').textContent=localFmt.format(x.t)+' local';r.querySelector('span').firstChild.textContent='♱ '+localDayFmt.format(date);const time=r.querySelector('time');time.textContent=localClockFmt.format(date);time.dateTime=date.toISOString();}});}tick();setInterval(tick,1000);
 
 })();
 </script>
@@ -575,4 +598,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=0;document.
 const birthdayMonth=8, birthdayDay=20;
 function birthdayTick(){if(!birthdayMonth||!birthdayDay)return;const now=new Date();let year=now.getFullYear();let next=new Date(year,birthdayMonth-1,birthdayDay);if(next.getMonth()!==birthdayMonth-1||next.getDate()!==birthdayDay)return;const out=document.getElementById('birthday-countdown');document.getElementById('birthday-date').textContent=next.toLocaleDateString(undefined,{month:'long',day:'numeric'});if(now.getMonth()===birthdayMonth-1&&now.getDate()===birthdayDay){out.textContent='Happy Birthday, Bunnii! ♡';return}if(next<now)next=new Date(year+1,birthdayMonth-1,birthdayDay);let sec=Math.max(0,Math.floor((next-now)/1000));out.textContent=Math.floor(sec/86400)+'d '+Math.floor(sec%86400/3600)+'h '+Math.floor(sec%3600/60)+'m '+sec%60+'s'}birthdayTick();setInterval(birthdayTick,1000);
 })();
+</script>
+<script>
+(()=>{const weather=document.getElementById('haunt-weather'), bolt=document.getElementById('pink-lightning'), reduced=matchMedia('(prefers-reduced-motion: reduce)');if(reduced.matches)return;for(let i=0;i<22;i++){const p=document.createElement('span');p.className='rose-petal';p.style.cssText=`left:${Math.random()*100}%;--size:${12+Math.random()*13}px;--duration:${14+Math.random()*13}s;--delay:-${Math.random()*27}s`;weather.append(p)}function lightning(){if(!reduced.matches&&!document.hidden&&!document.body.classList.contains('effects-off')){bolt.classList.add('glow');setTimeout(()=>bolt.classList.remove('glow'),850)}setTimeout(lightning,16000+Math.random()*20000)}setTimeout(lightning,8000);})();
 </script>
