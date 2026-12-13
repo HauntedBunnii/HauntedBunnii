@@ -337,6 +337,13 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 #haunt-butterflies{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.haunt-butterfly{position:absolute;left:-70px;top:var(--top);width:44px;height:44px;animation:butterflyFlight var(--duration) linear infinite;animation-delay:var(--delay);filter:drop-shadow(0 0 7px #DB3E88)}.haunt-butterfly svg{width:100%;height:100%;animation:wingFlutter .65s ease-in-out infinite alternate}@keyframes wingFlutter{to{transform:scaleX(.45)}}@keyframes butterflyFlight{0%{transform:translate(0,0) rotate(-15deg)}25%{transform:translate(30vw,-55px) rotate(15deg)}50%{transform:translate(55vw,35px) rotate(-12deg)}75%{transform:translate(80vw,-65px) rotate(12deg)}100%{transform:translate(calc(100vw + 100px),0)}}
 .effects-off #haunt-butterflies{display:none}
 @media(prefers-reduced-motion:reduce){#home h1{animation:none}#haunt-butterflies{display:none}.container .link:hover{transform:none!important}body{background-position:center}}
+
+/* Profile greetings and sharing */
+.profile-trigger{padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%;font:inherit}
+.profile-trigger:focus-visible{outline:2px solid #F8C2D9;outline-offset:5px}
+#profile-message,#share-status{color:#F8C2D9;font:14px Arial,sans-serif;line-height:1.5;margin:8px auto;max-width:340px}
+#profile-message:empty,#share-status:empty{display:none}
+#profile-message:not(:empty){background:#290d1b;border:1px solid #DB3E88;border-radius:12px;padding:10px;box-shadow:0 0 12px #DB3E8860}
 </style>
 </head>
 
@@ -350,12 +357,13 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 <div id="haunt-tools"><div id="ghost-message" role="status" hidden></div><button class="haunt-control" id="ghost" aria-label="Talk to the ghost">👻</button><button class="haunt-control" id="back-top" aria-label="Back to top">🐇 ↑</button></div>
 <div class="container" id="home">
 
-    <div class="profile-frame"><img class="profile" src="profile.png" alt="HauntedBunnii"></div>
+    <div class="profile-frame"><button type="button" class="profile-trigger" id="profile-trigger" aria-label="Get a random message from Bunnii"><img class="profile" src="profile.png" alt="HauntedBunnii"></button></div>
+    <p id="profile-message" role="status" aria-live="polite"></p>
 
     <h1>HAUNTEDBUNNII</h1>
 
     <p class="bio">Hello, little ghosties! ♡ I'm Bunnii!</p>
-<p id="haunt-welcome"></p><div class="enchanted-controls"><button class="haunt-control" id="effects-switch" aria-pressed="true">✦ Particles on</button></div>
+<p id="haunt-welcome"></p><div class="enchanted-controls"><button class="haunt-control" id="effects-switch" aria-pressed="true">✦ Particles on</button><button type="button" class="haunt-control" id="share-site">♡ Share website</button></div><p id="share-status" role="status" aria-live="polite"></p>
 
     <a id="quick-links" class="link" href="https://www.twitch.tv/hauntedbunnii" target="_blank" rel="noopener">
     <img class="icon-left" src="twitch.png" alt="">
@@ -623,6 +631,19 @@ const wings=`<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#DB3E88" strok
 for(let i=0;i<6;i++){const b=document.createElement('span');b.className='haunt-butterfly';b.innerHTML=wings;b.style.cssText=`--top:${12+Math.random()*72}%;--duration:${22+Math.random()*18}s;--delay:-${Math.random()*30}s`;document.getElementById('haunt-butterflies').append(b)}
 let pending=false;function parallax(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;document.body.style.setProperty('--bg-y',Math.sin(scrollY/500)*18+'px')})}addEventListener('scroll',parallax,{passive:true});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.link').forEach(a=>{a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect();a.style.setProperty('--tilt-x',((.5-(e.clientY-r.top)/r.height)*12)+'deg');a.style.setProperty('--tilt-y',(((e.clientX-r.left)/r.width-.5)*12)+'deg')});a.addEventListener('pointerleave',()=>{a.style.removeProperty('--tilt-x');a.style.removeProperty('--tilt-y')})});}
+})();
+</script>
+<script>
+(()=>{
+const messages=['Boo! You found Bunnii! ♡','Stay cozy and spooky, little ghostie!','Sending you a little haunted hug! ♡','Remember to drink some water today!','Grab a plushie and make yourself at home. ☾','You are welcome in this little haunt!','A little bunny magic for your day! ✦','Thanks for visiting the haunted hideout! ♡',"Somebunny is happy you’re here! ♡","You’ve been blessed by the spooky bunny!","A tiny ghost just sent you a hug.","May your day be full of pink sparkles!","Boo! Did I scare you? ♡","Don’t forget to take a little break.","You deserve a cozy blanket and a snack.","Welcome to the bunny burrow!","The ghosts think you’re pretty cool.","Here’s a little moonlight for your day. ☾","You found a pocket full of bunny magic!","Consider yourself officially haunted.","A spooky little kiss from the moon!","The bunnies demand more snacks!","May your games be glitch-free today.","Sending good vibes from the haunted hideout.","You’re a certified little ghostie!","The stars are sparkling just for you.","Have you stretched your paws today?","Take a moment to enjoy the little things.","Dory and Gator send their love! ♡","You unlocked a secret bunny boop!","Boop! Right on the nose.","Stay spooky, stay sweet.","A little pink magic never hurt anyone.","The haunted hideout is cozier with you here.","Even ghosts need their beauty sleep.","May your loot be legendary!","The butterflies say hello!","You caught a little floating heart. ♡","Beware of the dangerously cute bunnies.","Your daily dose of spooky cuteness!","The moon says it’s time to get cozy.","A wild ghostie appeared!","Remember to save your game!","Bunnii believes in you!","A tiny rose for a lovely visitor.","You’ve summoned the power of the pink bunny.","No tricks, just treats today!","The candles are glowing extra bright for you.","Achievement unlocked: Bunny Booper!","One more click for a little extra magic?"];
+let last=-1;
+document.getElementById('profile-trigger').addEventListener('click',()=>{let i=Math.floor(Math.random()*(messages.length-(last>=0?1:0)));if(last>=0&&i>=last)i++;document.getElementById('profile-message').textContent=messages[i];last=i;});
+const status=document.getElementById('share-status');
+document.getElementById('share-site').addEventListener('click',async()=>{
+const url=new URL(location.href);url.hash='';url.search='';
+if(navigator.share){try{await navigator.share({title:'HauntedBunnii',text:'Visit Bunnii’s haunted hideout! ♡',url:url.href});status.textContent='♡ Thanks for sharing!';return;}catch(e){if(e.name==='AbortError')return;}}
+try{await navigator.clipboard.writeText(url.href);status.textContent='♡ Website link copied!';}catch(e){status.textContent='Copy this link: '+url.href;}
+});
 })();
 </script>
 </body>
