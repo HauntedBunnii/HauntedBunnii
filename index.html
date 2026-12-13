@@ -286,6 +286,7 @@ footer {
 #haunt-welcome { color:#FDAECC; font:15px 'Cinzel Decorative',serif; }
 @media(pointer:fine) { body { cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 2L3 25L10 18L15 29L20 26L15 16L25 15Z' fill='%23DB3E88' stroke='%23FDAECC' stroke-width='2'/%3E%3C/svg%3E") 3 2,auto; } }
 @media(prefers-reduced-motion:reduce) { .haunt-particle,.spark { display:none; } .link,.stream-schedule,.haunt-card { animation:none!important; } #haunt-loader { display:none; } }
+
 </style>
 </head>
 
@@ -301,7 +302,6 @@ footer {
 
     <p class="bio">Hello, little ghosties! ♡ I'm Bunnii!</p>
 <p id="haunt-welcome"></p>
-<div class="haunt-card"><div id="live-status" role="status">Twitch status: not verified</div><p><a href="https://www.twitch.tv/hauntedbunnii" target="_blank" rel="noopener">Check live stream ♡</a></p></div>
 
     <a class="link" href="https://www.twitch.tv/hauntedbunnii" target="_blank" rel="noopener">
     <img class="icon-left" src="twitch.png" alt="">
@@ -342,7 +342,11 @@ footer {
         <div aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
     </section>
 
-    <section class="haunt-card"><h2>♱ Haunted Melodies ♱</h2><button id="music-toggle" class="haunt-control" type="button">Play music ♫</button><p><label>Volume <input id="music-volume" type="range" min="0" max="100" value="25"></label></p><small>Original ambient chimes • optional audio</small></section>
+    <section class="haunt-card"><h2>♱ Haunted Melodies ♱</h2>
+        <iframe title="HauntedBunnii Spotify playlist" style="border:0;border-radius:12px;width:100%;" src="https://open.spotify.com/embed/playlist/0s54WgnJLDM5rYI1bOdC1a?theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <p><small>♡ Get cozy and enjoy the music ♡</small></p>
+        <a href="https://open.spotify.com/playlist/0s54WgnJLDM5rYI1bOdC1a" target="_blank" rel="noopener noreferrer" style="color:#F48CB8">Open playlist in Spotify ↗</a>
+    </section>
     <div class="tab-section">
 
     <div class="tab-divider">
@@ -504,8 +508,6 @@ function openTab(event, tabName) {
 
 <script>
 (() => {
-// Optional HTTPS endpoint returning {live: true/false}; never put Twitch secrets here.
-const STATUS_ENDPOINT = '';
 const $ = id => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 setTimeout(()=>{$('haunt-loader').classList.add('done');setTimeout(()=>$('haunt-loader').remove(),450)},650);
@@ -522,10 +524,7 @@ const localFmt=new Intl.DateTimeFormat(undefined,{weekday:'short',hour:'numeric'
 function upcoming(now){const p=parts(new Date(now));const found=[];for(let i=0;i<8;i++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+i));const slot=slots.find(s=>s[0]===d.getUTCDay());if(slot){const t=eastern(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),slot[1],slot[2]);if(t>now)found.push({t,day:slot[0]});}}return found;}
 const rows=[...document.querySelectorAll('.schedule-row')];rows.forEach(r=>{const e=document.createElement('small');e.className='local-time';r.querySelector('span').append(e)});
 function tick(){const now=Date.now(), list=upcoming(now), next=list[0];if(!next)return;let n=Math.max(0,Math.ceil((next.t-now)/1000));const pad=v=>String(v).padStart(2,'0');$('countdown').textContent=`${pad(Math.floor(n/3600))}:${pad(Math.floor(n/60)%60)}:${pad(n%60)}`;$('next-local').textContent=localFmt.format(next.t)+' (your time)';rows.forEach((r,i)=>{const x=list.find(x=>x.day===slots[i][0]);if(x)r.querySelector('.local-time').textContent=localFmt.format(x.t)+' local';});}tick();setInterval(tick,1000);
-async function status(){if(!STATUS_ENDPOINT)return;try{const r=await fetch(STATUS_ENDPOINT,{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();$('live-status').textContent=d.live===true?'● LIVE NOW':d.live===false?'☾ Offline':'Twitch status unavailable';}catch{$('live-status').textContent='Twitch status unavailable';}}status();if(STATUS_ENDPOINT)setInterval(status,60000);
-// Original synthesized ambient chimes, no external audio or autoplay.
-let ctx,gain,timer,playing=false,step=0;const notes=[220,261.63,329.63,392,329.63,261.63,196,293.66];function chime(){const t=ctx.currentTime;const o=ctx.createOscillator(),v=ctx.createGain();o.type='sine';o.frequency.value=notes[step++%notes.length];v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.16,t+.08);v.gain.exponentialRampToValueAtTime(.001,t+2.3);o.connect(v).connect(gain);o.start(t);o.stop(t+2.4);}
-$('music-toggle').onclick=async()=>{try{if(playing){clearInterval(timer);await ctx.suspend();playing=false;}else{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.connect(ctx.destination);}gain.gain.value=+$('music-volume').value/100;await ctx.resume();chime();timer=setInterval(chime,1800);playing=true;}$('music-toggle').textContent=playing?'Pause music ♫':'Play music ♫';}catch{$('music-toggle').textContent='Audio unavailable';}};$('music-volume').oninput=()=>{if(gain)gain.gain.value=+$('music-volume').value/100;};
+
 })();
 </script>
 </body>
