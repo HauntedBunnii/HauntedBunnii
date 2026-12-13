@@ -296,15 +296,27 @@ footer {
 body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trail-star{display:none!important}.reveal-enter{animation:revealEnter .65s ease-out both}@keyframes revealEnter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){#pink-fog,.profile-frame:before,.reveal-enter,.trail-star{animation:none!important}.trail-star{display:none}}
 
 
+
+/* Gothic additions */
+.celestial-hang{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none;z-index:3;color:#F48CB8}.celestial-hang span{display:flex;flex-direction:column;align-items:center;transform-origin:top;animation:sway 5s ease-in-out infinite alternate;text-shadow:0 0 12px #DB3E88;font-size:24px}.celestial-hang span:before{content:'';height:var(--chain);border-left:2px dotted #DB3E88}.celestial-hang span:nth-child(even){animation-delay:-2s}@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.web-corner{position:fixed;top:0;width:110px;height:110px;pointer-events:none;z-index:4;filter:drop-shadow(0 0 5px #DB3E88);animation:webGlow 3s alternate infinite}.web-corner.left{left:0}.web-corner.right{right:0;transform:scaleX(-1)}@keyframes webGlow{from{opacity:.4}to{opacity:.95}}
+.goth-candle{position:fixed;bottom:65px;width:24px;height:64px;border-radius:5px;background:linear-gradient(90deg,#54152f,#F48CB8,#9c245b);pointer-events:none;z-index:2;box-shadow:0 0 18px #DB3E8855}.goth-candle.left{left:15px}.goth-candle.right{right:15px}.goth-candle:before{content:'';position:absolute;bottom:100%;left:5px;width:14px;height:26px;background:radial-gradient(ellipse at bottom,#fff5fa,#F48CB8 45%,#DB3E88 75%);border-radius:70% 30% 55% 45%;box-shadow:0 0 24px #DB3E88;transform-origin:bottom;animation:flicker .8s infinite alternate}@keyframes flicker{to{transform:scale(.8,1.15) rotate(7deg);opacity:.75}}
+.goth-photo{position:relative;padding:8px;border:3px double #F48CB8;border-radius:18px;background:linear-gradient(135deg,#51132e,#10070e,#51132e);box-shadow:0 0 14px #DB3E8855}.goth-photo:before,.goth-photo:after{position:absolute;color:#F48CB8;background:#210b17;line-height:1;z-index:1;pointer-events:none;content:'❦';font-size:24px}.goth-photo:before{top:-10px;left:-5px}.goth-photo:after{bottom:-10px;right:-5px;transform:rotate(180deg)}.goth-photo img{display:block;cursor:zoom-in}.goth-photo .pet-photo[hidden]{display:none!important}.goth-photo:focus-within{outline:2px solid #F8C2D9}
+.tab-divider{animation:dividerShimmer 3s ease-in-out infinite}@keyframes dividerShimmer{50%{text-shadow:0 0 8px #DB3E88,0 0 15px #F48CB8;opacity:.7}}
+#photo-viewer{background:#190910;color:#F8C2D9;border:2px solid #DB3E88;border-radius:18px;padding:12px;max-width:92vw;max-height:90vh;text-align:center;box-sizing:border-box}#photo-viewer::backdrop{background:#080308e8}#photo-viewer img{display:block;max-width:85vw;max-height:72vh;object-fit:contain;margin:auto}#photo-viewer button{display:block;margin:0 0 8px auto}
+.mobile-haunt-nav{display:none}#birthday-countdown{font-size:20px;color:#F8C2D9;font-weight:bold}html{scroll-padding-top:30px}
+@media(max-width:700px){.mobile-haunt-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;justify-content:space-around;background:#210b17f5;border-top:1px solid #DB3E88;padding:8px 3px calc(8px + env(safe-area-inset-bottom));gap:2px}.mobile-haunt-nav a{color:#F8C2D9;text-decoration:none;font:11px Arial;display:flex;flex-direction:column;align-items:center;min-height:40px;justify-content:center;flex:1}.mobile-haunt-nav b{font-size:18px}body{padding-bottom:78px!important}#haunt-tools{bottom:calc(72px + env(safe-area-inset-bottom))}.goth-candle{bottom:90px;width:12px;height:35px;opacity:.65}.goth-candle:before{left:1px;width:10px;height:17px}.goth-candle.left{left:2px}.goth-candle.right{right:2px}.web-corner{width:65px;height:65px}.celestial-hang span{font-size:16px}.celestial-hang span:before{height:calc(var(--chain) * .55)}}
+@media(prefers-reduced-motion:reduce){.celestial-hang span,.web-corner,.goth-candle:before,.tab-divider{animation:none!important}}
 </style>
 </head>
 
 <body>
+<div class="celestial-hang" aria-hidden="true"><span style="--chain:45px">☾</span><span style="--chain:22px">✦</span><span style="--chain:58px">♡</span><span style="--chain:22px">✧</span><span style="--chain:45px">☽</span></div><svg class="web-corner left" viewBox="0 0 110 110" aria-hidden="true"><g fill="none" stroke="#F48CB8" stroke-width="1"><path d="M0 0V110 M0 0L42 102 M0 0L78 78 M0 0L102 42 M0 0H110"/><path d="M0 22Q7 15 9 20Q14 13 16 16Q19 9 20 9Q16 5 22 0 M0 50Q12 37 19 46Q30 27 35 35Q42 17 46 19Q36 8 50 0 M0 80Q20 61 31 74Q47 45 57 57Q66 28 74 31Q60 12 80 0 M0 110Q27 85 42 102Q65 64 78 78Q90 38 102 42Q84 15 110 0"/></g></svg><svg class="web-corner right" viewBox="0 0 110 110" aria-hidden="true"><g fill="none" stroke="#F48CB8" stroke-width="1"><path d="M0 0V110 M0 0L42 102 M0 0L78 78 M0 0L102 42 M0 0H110"/><path d="M0 22Q7 15 9 20Q14 13 16 16Q19 9 20 9Q16 5 22 0 M0 50Q12 37 19 46Q30 27 35 35Q42 17 46 19Q36 8 50 0 M0 80Q20 61 31 74Q47 45 57 57Q66 28 74 31Q60 12 80 0 M0 110Q27 85 42 102Q65 64 78 78Q90 38 102 42Q84 15 110 0"/></g></svg><div class="goth-candle left" aria-hidden="true"></div><div class="goth-candle right" aria-hidden="true"></div>
 <div id="haunt-loader" aria-hidden="true">☾ Entering the haunt… ♱</div>
 <div id="pink-fog" aria-hidden="true"></div>
 <div id="haunt-particles" aria-hidden="true"></div>
 <div id="haunt-tools"><div id="ghost-message" role="status" hidden></div><button class="haunt-control" id="ghost" aria-label="Talk to the ghost">👻</button><button class="haunt-control" id="back-top" aria-label="Back to top">🐇 ↑</button></div>
-<div class="container">
+<div class="container" id="home">
 
     <div class="profile-frame"><img class="profile" src="profile.png" alt="HauntedBunnii"></div>
 
@@ -313,7 +325,7 @@ body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trai
     <p class="bio">Hello, little ghosties! ♡ I'm Bunnii!</p>
 <p id="haunt-welcome"></p><div class="enchanted-controls"><button class="haunt-control" id="effects-switch" aria-pressed="true">✦ Particles on</button></div>
 
-    <a class="link" href="https://www.twitch.tv/hauntedbunnii" target="_blank" rel="noopener">
+    <a id="quick-links" class="link" href="https://www.twitch.tv/hauntedbunnii" target="_blank" rel="noopener">
     <img class="icon-left" src="twitch.png" alt="">
     <span>Twitch</span>
     </a>
@@ -340,10 +352,10 @@ body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trai
 
     <div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
 
-    <section class="haunt-card"><h2>♡ Meet Bunnii ♡</h2><div style="max-width:320px;margin:12px auto"><div class="photo-placeholder">♡<br>Selfie coming soon</div><img class="pet-photo" src="selfie.png" alt="Bunnii selfie" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"></div></section>
-    <section class="haunt-card"><h2>♡ Dory &amp; Gator ♡</h2><div class="pet-gallery"><figure><div class="photo-placeholder">🐾<br>Photo coming soon</div><img class="pet-photo" src="dory.png" alt="Dory" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"><figcaption>Dory</figcaption></figure><figure><div class="photo-placeholder">🐾<br>Photo coming soon</div><img class="pet-photo" src="gator.png" alt="Gator" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"><figcaption>Gator</figcaption></figure></div></section>
+    <section id="photos" class="haunt-card"><h2>♡ Meet Bunnii ♡</h2><div class="goth-photo" style="max-width:320px;margin:12px auto"><div class="photo-placeholder">♡<br>Selfie coming soon</div><img class="pet-photo" src="selfie.jpg" alt="Bunnii selfie" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"></div></section>
+    <section class="haunt-card"><h2>♡ Dory &amp; Gator ♡</h2><div class="pet-gallery"><figure><div class="goth-photo"><div class="photo-placeholder">🐾<br>Photo coming soon</div><img class="pet-photo" src="dory.jpg" alt="Dory" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"></div><figcaption>Dory</figcaption></figure><figure><div class="goth-photo"><div class="photo-placeholder">🐾<br>Photo coming soon</div><img class="pet-photo" src="gator.jpg" alt="Gator" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"></div><figcaption>Gator</figcaption></figure></div></section>
 
-    <section class="stream-schedule" aria-labelledby="schedule-heading">
+    <section id="streams" class="stream-schedule" aria-labelledby="schedule-heading">
         <div aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
         <h2 id="schedule-heading">Stream Schedule</h2>
         <div class="schedule-row"><span>♱ Tuesday</span><time datetime="21:00">9:00 PM</time></div>
@@ -355,12 +367,13 @@ body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trai
         <div aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
     </section>
 
+    <section class="haunt-card" id="birthday"><h2>♡ Bunnii’s Birthday ♡</h2><p id="birthday-countdown">Counting down to August 20…</p><p id="birthday-date"></p></section>
     <section class="haunt-card"><h2>♱ Haunted Melodies ♱</h2>
         <iframe title="HauntedBunnii Spotify playlist" style="border:0;border-radius:12px;width:100%;" src="https://open.spotify.com/embed/playlist/0s54WgnJLDM5rYI1bOdC1a?theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         <p><small>♡ Get cozy and enjoy the music ♡</small></p>
         <a href="https://open.spotify.com/playlist/0s54WgnJLDM5rYI1bOdC1a" target="_blank" rel="noopener noreferrer" style="color:#F48CB8">Open playlist in Spotify ↗</a>
     </section>
-    <div class="tab-section">
+    <div class="tab-section" id="info">
 
     <div class="tab-divider">
         • ── ♱ ⋆ ☾ ⋆ ♱ ── •
@@ -551,6 +564,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=0;document.
 })();
 </script>
 <script>
+</script>
+<nav class="mobile-haunt-nav" aria-label="Quick navigation"><a href="#home"><b>⌂</b>Home</a><a href="#quick-links"><b>♡</b>Links</a><a href="#photos"><b>❦</b>Photos</a><a href="#streams"><b>☾</b>Streams</a><a href="#info"><b>✦</b>Info</a></nav>
+<dialog id="photo-viewer" aria-label="Enlarged photo"><button class="haunt-control" aria-label="Close photo">✕</button><img alt=""><p></p></dialog>
+<script>
+(()=>{const viewer=document.getElementById('photo-viewer');let previous;function openPhoto(img){if(img.hidden||!img.naturalWidth)return;previous=img;viewer.querySelector('img').src=img.currentSrc||img.src;viewer.querySelector('img').alt=img.alt;viewer.querySelector('p').textContent=img.alt;viewer.showModal()}document.querySelectorAll('.goth-photo img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge '+img.alt);img.addEventListener('click',()=>openPhoto(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(img)}})});viewer.querySelector('button').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});viewer.addEventListener('close',()=>previous?.focus());
+// Set birthday month (1–12) and day (1–31) below. Leave null until known.
+const birthdayMonth=8, birthdayDay=20;
+function birthdayTick(){if(!birthdayMonth||!birthdayDay)return;const now=new Date();let year=now.getFullYear();let next=new Date(year,birthdayMonth-1,birthdayDay);if(next.getMonth()!==birthdayMonth-1||next.getDate()!==birthdayDay)return;const out=document.getElementById('birthday-countdown');document.getElementById('birthday-date').textContent=next.toLocaleDateString(undefined,{month:'long',day:'numeric'});if(now.getMonth()===birthdayMonth-1&&now.getDate()===birthdayDay){out.textContent='Happy Birthday, Bunnii! ♡';return}if(next<now)next=new Date(year+1,birthdayMonth-1,birthdayDay);let sec=Math.max(0,Math.floor((next-now)/1000));out.textContent=Math.floor(sec/86400)+'d '+Math.floor(sec%86400/3600)+'h '+Math.floor(sec%3600/60)+'m '+sec%60+'s'}birthdayTick();setInterval(birthdayTick,1000);
+})();
 </script>
 </body>
 </html>
