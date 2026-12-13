@@ -293,10 +293,9 @@ footer {
 @keyframes fogMove{to{transform:translateX(12%) scale(1.15)}}
 .profile-frame{position:relative;display:inline-grid;place-items:center;width:238px;height:238px;isolation:isolate}.profile-frame:before{content:'';position:absolute;inset:0;border:2px dashed #F48CB8;border-radius:50%;box-shadow:0 0 18px #DB3E88,inset 0 0 12px #DB3E88;animation:frameSpin 24s linear infinite;z-index:-1}.profile-frame:after{content:'✦';position:absolute;top:-8px;left:calc(50% - 10px);color:#F8C2D9;font-size:25px;text-shadow:0 0 12px #DB3E88;pointer-events:none}@keyframes frameSpin{to{transform:rotate(360deg)}}
 .enchanted-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.enchanted-controls button{font-size:12px}.secret-egg{background:transparent;border:0;color:#F48CB8;font-size:19px;padding:6px;opacity:.7}.secret-egg:focus-visible{outline:2px solid pink}.pet-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pet-gallery figure{margin:0}.pet-photo[hidden]{display:none!important}.pet-photo{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #F48CB8;border-radius:12px}.photo-placeholder{aspect-ratio:1;display:grid;place-content:center;background:#351426;border:1px dashed #F48CB8;border-radius:12px;font:14px Arial;color:#FDAECC}.pet-gallery figcaption{margin-top:8px}.trail-star{position:fixed;pointer-events:none;z-index:98;color:#F8C2D9;text-shadow:0 0 8px #DB3E88;animation:trailFade .6s forwards}@keyframes trailFade{to{opacity:0;transform:translateY(18px) scale(.2)}}
-body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trail-star{display:none!important}body.cozy{--pink:#FFD1E4;background-color:#59243d;background-blend-mode:screen}body.cozy .haunt-card,body.cozy .stream-schedule,body.cozy .tab-content,body.cozy .link{background-color:#54253ee8}body.cozy .haunt-control{background:#71354f}body.cozy #pink-fog{opacity:.55}.reveal-enter{animation:revealEnter .65s ease-out both}@keyframes revealEnter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){#pink-fog,.profile-frame:before,.reveal-enter,.trail-star{animation:none!important}.trail-star{display:none}}
+body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trail-star{display:none!important}.reveal-enter{animation:revealEnter .65s ease-out both}@keyframes revealEnter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){#pink-fog,.profile-frame:before,.reveal-enter,.trail-star{animation:none!important}.trail-star{display:none}}
 
 
-.moon-disc{width:110px;height:110px;display:block;margin:16px auto;filter:drop-shadow(0 0 12px #DB3E88)}.moon-detail{font:14px Arial,sans-serif;color:#F8C2D9}.moon-name{font-size:20px;color:#F48CB8}
 </style>
 </head>
 
@@ -312,7 +311,7 @@ body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trai
     <h1>HAUNTEDBUNNII</h1>
 
     <p class="bio">Hello, little ghosties! ♡ I'm Bunnii!</p>
-<p id="haunt-welcome"></p><div class="enchanted-controls"><button class="haunt-control" id="theme-switch" aria-pressed="false">☾ Haunted theme</button><button class="haunt-control" id="effects-switch" aria-pressed="true">✦ Particles on</button></div>
+<p id="haunt-welcome"></p><div class="enchanted-controls"><button class="haunt-control" id="effects-switch" aria-pressed="true">✦ Particles on</button></div>
 
     <a class="link" href="https://www.twitch.tv/hauntedbunnii" target="_blank" rel="noopener">
     <img class="icon-left" src="twitch.png" alt="">
@@ -340,6 +339,9 @@ body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trai
     </a>
 
     <div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
+
+    <section class="haunt-card"><h2>♡ Meet Bunnii ♡</h2><div style="max-width:320px;margin:12px auto"><div class="photo-placeholder">♡<br>Selfie coming soon</div><img class="pet-photo" src="selfie.jpg" alt="Bunnii selfie" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"></div></section>
+    <section class="haunt-card"><h2>♡ Dory &amp; Gator ♡</h2><div class="pet-gallery"><figure><div class="photo-placeholder">🐾<br>Photo coming soon</div><img class="pet-photo" src="dory.jpg" alt="Dory" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"><figcaption>Dory</figcaption></figure><figure><div class="photo-placeholder">🐾<br>Photo coming soon</div><img class="pet-photo" src="gator.jpg" alt="Gator" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"><figcaption>Gator</figcaption></figure></div></section>
 
     <section class="stream-schedule" aria-labelledby="schedule-heading">
         <div aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
@@ -495,8 +497,7 @@ body.effects-off #haunt-particles,body.effects-off .spark,body.effects-off .trai
     <div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div>
 
     
-<section class="haunt-card" id="moon-phase"><h2>☾ Current Moon Phase ☾</h2><svg class="moon-disc" viewBox="0 0 120 120" role="img" aria-label="Illustration of current moon phase"><circle cx="60" cy="60" r="50" fill="#21101e" stroke="#DB3E88" stroke-width="2"/><path id="moon-lit" fill="#F8C2D9"/></svg><p class="moon-name" id="moon-name">Calculating moon phase…</p><p class="moon-detail" id="moon-detail"></p><small>Approximate lunar phase • updates automatically</small></section>
-<section class="haunt-card"><h2>♡ Dory &amp; Gator ♡</h2><div class="pet-gallery"><figure><div class="photo-placeholder">🐾<br>Photo coming soon</div><img class="pet-photo" src="dory.jpg" alt="Dory" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"><figcaption>Dory</figcaption></figure><figure><div class="photo-placeholder">🐾<br>Photo coming soon</div><img class="pet-photo" src="gator.jpg" alt="Gator" hidden onload="this.hidden=false;this.previousElementSibling.hidden=true;this.previousElementSibling.style.display='none'" onerror="this.hidden=true"><figcaption>Gator</figcaption></figure></div></section>
+
 <p><button class="secret-egg" data-secret="You discovered the secret moon! Make a little wish. ♡" aria-label="Secret moon">☾</button><button class="secret-egg" data-secret="A tiny bunny sends you a pocketful of love!" aria-label="Secret heart">♡</button></p><p id="secret-message" role="status" hidden></p>
 <div class="tab-divider" aria-hidden="true">• ── ♱ ⋆ ☾ ⋆ ♱ ── •</div><footer>♡ HAUNTEDBUNNII ♡</footer>
 
@@ -544,13 +545,13 @@ function tick(){const now=Date.now(), list=upcoming(now), next=list[0];if(!next)
 </script>
 <script>
 (()=>{const $=id=>document.getElementById(id);const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('hb:'+k))??d}catch{return d}};const save=(k,v)=>{try{localStorage.setItem('hb:'+k,JSON.stringify(v))}catch{}};
-let cozy=read('cozy',false),effects=read('effects',true);function settings(){document.body.classList.toggle('cozy',cozy);document.body.classList.toggle('effects-off',!effects);$('theme-switch').textContent=cozy?'♡ Cozy theme':'☾ Haunted theme';$('theme-switch').setAttribute('aria-pressed',cozy);$('effects-switch').textContent=effects?'✦ Particles on':'✦ Particles off';$('effects-switch').setAttribute('aria-pressed',effects)}settings();$('theme-switch').onclick=()=>{cozy=!cozy;save('cozy',cozy);settings()};$('effects-switch').onclick=()=>{effects=!effects;save('effects',effects);settings()};
+let effects=read('effects',true);function settings(){document.body.classList.toggle('effects-off',!effects);$('effects-switch').textContent=effects?'✦ Particles on':'✦ Particles off';$('effects-switch').setAttribute('aria-pressed',effects)}settings();$('effects-switch').onclick=()=>{effects=!effects;save('effects',effects);settings()};
 document.querySelectorAll('[data-secret]').forEach(b=>b.onclick=()=>{$('secret-message').hidden=false;$('secret-message').textContent=b.dataset.secret});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=0;document.addEventListener('pointermove',e=>{if(!effects||e.pointerType!=='mouse'||performance.now()-last<65)return;last=performance.now();let t=document.createElement('span');t.className='trail-star';t.textContent='✦';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';document.body.append(t);setTimeout(()=>t.remove(),650)});if('IntersectionObserver'in window){let observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal-enter');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.link,.haunt-card,.stream-schedule,.tab-buttons').forEach(e=>observer.observe(e))}}
 })();
 </script>
 <script>
-(()=>{const cycle=29.530588853, epoch=Date.UTC(2000,0,6,18,14);const names=['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];function updateMoon(){const age=((Date.now()-epoch)/86400000%cycle+cycle)%cycle;const f=age/cycle, angle=2*Math.PI*f, illumination=(1-Math.cos(angle))/2;const waxing=f<.5;const points=[];for(let i=0;i<=100;i++){const y=-50+i;const x=Math.sqrt(Math.max(0,2500-y*y));points.push([60+(waxing?x:-x),60+y]);}for(let i=100;i>=0;i--){const y=-50+i;const x=Math.sqrt(Math.max(0,2500-y*y));points.push([60+(waxing?1:-1)*Math.cos(angle)*x,60+y]);}document.getElementById('moon-lit').setAttribute('d','M'+points.map(p=>p.join(',')).join(' L')+' Z');document.getElementById('moon-name').textContent=names[Math.round(f*8)%8];document.getElementById('moon-detail').textContent=Math.round(illumination*100)+'% illuminated · '+age.toFixed(1)+' days into lunar cycle';}updateMoon();setInterval(updateMoon,60000);})();
 </script>
 </body>
 </html>
+
