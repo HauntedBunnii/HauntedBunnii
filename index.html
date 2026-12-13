@@ -358,6 +358,22 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 <style>
 .hb-turntable{position:relative;width:min(280px,90%);aspect-ratio:1.25;margin:18px auto;background:linear-gradient(145deg,#54203c,#180b15);border:2px solid #DB3E88;border-radius:18px;box-shadow:0 0 22px #db3e8866;display:grid;place-items:center;overflow:hidden}.hb-record{width:72%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#130b14 0 3px,#422035 4px 5px);border:2px solid #F48CB8;display:grid;place-items:center;animation:hb-spin 9s linear infinite;box-shadow:0 0 12px #000}.hb-label{width:38%;aspect-ratio:1;border-radius:50%;background:#DB3E88;display:grid;place-items:center;border:2px solid #F8C2D9}.hb-label svg{width:80%;height:80%}.hb-arm{position:absolute;right:8%;top:12%;width:5px;height:57%;background:#F8C2D9;transform:rotate(24deg);transform-origin:top;border-radius:5px;box-shadow:0 0 7px #DB3E88}.hb-arm:before{content:'';position:absolute;top:-5px;left:-5px;width:15px;height:15px;background:#DB3E88;border-radius:50%}.hb-arm:after{content:'';position:absolute;bottom:0;left:-3px;width:11px;height:18px;background:#DB3E88;border-radius:3px}.hb-eq{display:flex;align-items:center;justify-content:center;gap:5px;height:44px;margin:8px auto 18px}.hb-eq i{width:7px;height:36px;border-radius:6px;background:linear-gradient(#F8C2D9,#DB3E88);box-shadow:0 0 9px #DB3E88;animation:hb-beat .9s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes hb-spin{to{transform:rotate(360deg)}}@keyframes hb-beat{from{transform:scaleY(.18)}to{transform:scaleY(1)}}body.effects-off .hb-record,body.effects-off .hb-eq i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.hb-record,.hb-eq i{animation:none!important}}
 </style>
+<style id="hb-tab-upgrades">
+#info .tab-button{position:relative;border-radius:12px;transition:filter .3s,background .3s,box-shadow .3s}
+#info .tab-button.active{background:rgba(219,62,136,.10);box-shadow:0 0 0 1px #DB3E88,0 0 17px #DB3E8899}
+#info .tab-button.active::after{content:'✦';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);color:#F8C2D9;text-shadow:0 0 9px #DB3E88;pointer-events:none;animation:hbTabGlow 2s ease-in-out infinite alternate}
+#info .tab-content{position:relative;touch-action:pan-y pinch-zoom;border:3px double #DB3E88;box-shadow:inset 0 0 18px #DB3E8825,0 0 12px #DB3E8840}
+#info .tab-content::before,#info .tab-content::after{content:'♱ ✧';position:absolute;color:#F48CB8;font-size:15px;line-height:1;pointer-events:none;text-shadow:0 0 9px #DB3E88}
+#info .tab-content::before{top:6px;left:8px}#info .tab-content::after{bottom:6px;right:8px;transform:rotate(180deg)}
+#info .tab-content.active{animation:hbTabEnter .38s cubic-bezier(.2,.75,.25,1) both,hbTabBorder 3s ease-in-out infinite alternate}
+@keyframes hbTabEnter{from{opacity:0;transform:translateX(var(--hb-tab-shift,10px)) translateY(5px)}to{opacity:1;transform:none}}
+@keyframes hbTabBorder{from{border-color:#DB3E88;box-shadow:inset 0 0 12px #DB3E8825,0 0 8px #DB3E8840}to{border-color:#F8C2D9;box-shadow:inset 0 0 20px #DB3E8840,0 0 18px #DB3E8880}}
+@keyframes hbTabGlow{from{opacity:.65}to{opacity:1;text-shadow:0 0 15px #DB3E88}}
+.hb-tab-swipe-hint{display:none;color:#F48CB8;font-size:11px;margin:0 0 12px;text-align:center}
+@media(pointer:coarse){.hb-tab-swipe-hint{display:block}}
+body.effects-off #info .tab-content.active,body.effects-off #info .tab-button.active::after{animation:none}
+@media(prefers-reduced-motion:reduce){#info .tab-content.active,#info .tab-button.active::after{animation:none!important}#info .tab-button,#info .tab-button img{transition:none!important}}
+</style>
 </head>
 
 <body>
@@ -445,34 +461,35 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 
     <!-- Navigation Buttons -->
 
-    <div class="tab-buttons">
+    <div class="tab-buttons" role="tablist" aria-label="About Bunnii">
 
         <button type="button" class="tab-button active"
-            onclick="openTab(event, 'about')">
+            id="hb-tab-about" role="tab" aria-controls="about" aria-selected="true" tabindex="0" onclick="openTab(event, 'about')">
             <img src="aboutme.png" alt="About Me">
         </button>
 
         <button type="button" class="tab-button"
-            onclick="openTab(event, 'socials')">
+            id="hb-tab-socials" role="tab" aria-controls="socials" aria-selected="false" tabindex="-1" onclick="openTab(event, 'socials')">
             <img src="socials.png" alt="Socials">
         </button>
 
         <button type="button" class="tab-button"
-            onclick="openTab(event, 'rules')">
+            id="hb-tab-rules" role="tab" aria-controls="rules" aria-selected="false" tabindex="-1" onclick="openTab(event, 'rules')">
             <img src="rules.png" alt="Rules">
         </button>
 
         <button type="button" class="tab-button"
-            onclick="openTab(event, 'faq')">
+            id="hb-tab-faq" role="tab" aria-controls="faq" aria-selected="false" tabindex="-1" onclick="openTab(event, 'faq')">
             <img src="faq.png" alt="FAQ">
         </button>
 
     </div>
 
 
+    <p class="hb-tab-swipe-hint">✧ Swipe left or right to explore tabs ✧</p>
     <!-- ABOUT ME -->
 
-    <div id="about" class="tab-content active">
+    <div id="about" role="tabpanel" aria-labelledby="hb-tab-about" class="tab-content active">
 
         <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
 
@@ -496,7 +513,7 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 
     <!-- SOCIALS -->
 
-    <div id="socials" class="tab-content">
+    <div id="socials" role="tabpanel" aria-labelledby="hb-tab-socials" class="tab-content">
 
         <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
 
@@ -519,7 +536,7 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 
     <!-- RULES -->
 
-    <div id="rules" class="tab-content">
+    <div id="rules" role="tabpanel" aria-labelledby="hb-tab-rules" class="tab-content">
 
         <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
 
@@ -548,7 +565,7 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 
     <!-- FAQ -->
 
-    <div id="faq" class="tab-content">
+    <div id="faq" role="tabpanel" aria-labelledby="hb-tab-faq" class="tab-content">
 
         <p>• ── ♱ ⋆ ☾ ⋆ ♱ ── •</p>
 
@@ -582,22 +599,36 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 </div>
     <script>
 function openTab(event, tabName) {
-
-    document.querySelectorAll('.tab-content')
-        .forEach(panel => {
-            panel.classList.remove('active');
-        });
-
-    document.querySelectorAll('.tab-button')
-        .forEach(button => {
-            button.classList.remove('active');
-        });
-
-    document.getElementById(tabName)
-        .classList.add('active');
-
-    event.currentTarget.classList.add('active');
+    const buttons = [...document.querySelectorAll('#info .tab-button')];
+    const next = buttons.findIndex(b => b.getAttribute('aria-controls') === tabName);
+    const previous = buttons.findIndex(b => b.classList.contains('active'));
+    if (next < 0 || next === previous) return;
+    buttons.forEach((button,i) => {
+        button.classList.toggle('active', i === next);
+        button.setAttribute('aria-selected', String(i === next));
+        button.tabIndex = i === next ? 0 : -1;
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        panel.style.setProperty('--hb-tab-shift', next > previous ? '12px' : '-12px');
+        panel.classList.toggle('active', i === next);
+    });
 }
+(() => {
+    const info = document.getElementById('info');
+    const buttons = [...info.querySelectorAll('.tab-button')];
+    const current = () => buttons.findIndex(b => b.classList.contains('active'));
+    const select = (i, focus=false) => {if(i<0 || i>=buttons.length)return;openTab(null,buttons[i].getAttribute('aria-controls'));if(focus)buttons[i].focus();};
+    info.querySelector('.tab-buttons').addEventListener('keydown', e => {
+        const i=current();let n;
+        if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%buttons.length;
+        else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+buttons.length-1)%buttons.length;
+        else if(e.key==='Home')n=0;else if(e.key==='End')n=buttons.length-1;else return;
+        e.preventDefault();select(n,true);
+    });
+    let start=null;
+    info.addEventListener('touchstart',e=>{start=null;if(e.touches.length!==1||!e.target.closest('.tab-content.active')||e.target.closest('a,button,input,textarea,select,iframe'))return;const t=e.touches[0];start={x:t.clientX,y:t.clientY,id:t.identifier};},{passive:true});
+    info.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+    info.addEventListener('touchend',e=>{if(!start)return;const a=start;start=null;const t=[...e.changedTouches].find(t=>t.identifier===a.id);if(!t)return;const dx=t.clientX-a.x,dy=t.clientY-a.y;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.6)select(current()+(dx<0?1:-1));},{passive:true});
+})();
 </script>
 
 <script>
@@ -685,3 +716,4 @@ const links=[...nav.querySelectorAll('a')];function active(){let current=links[0
 
 </body>
 </html>
+
