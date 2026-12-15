@@ -356,7 +356,7 @@ body{background-position:calc(50% + var(--bg-x,0px)) calc(50% + var(--bg-y,0px))
 </style>
 
 <style>
-.hb-turntable{position:relative;width:min(280px,90%);aspect-ratio:1.25;margin:18px auto;background:linear-gradient(145deg,#54203c,#180b15);border:2px solid #DB3E88;border-radius:18px;box-shadow:0 0 22px #db3e8866;display:grid;place-items:center;overflow:hidden}.hb-record{width:72%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#130b14 0 3px,#422035 4px 5px);border:2px solid #F48CB8;display:grid;place-items:center;animation:hb-spin 9s linear infinite;box-shadow:0 0 12px #000}.hb-label{width:38%;aspect-ratio:1;border-radius:50%;background:#DB3E88;display:grid;place-items:center;border:2px solid #F8C2D9}.hb-label svg{width:80%;height:80%}.hb-arm{position:absolute;right:8%;top:12%;width:5px;height:57%;background:#F8C2D9;transform:rotate(24deg);transform-origin:top;border-radius:5px;box-shadow:0 0 7px #DB3E88}.hb-arm:before{content:'';position:absolute;top:-5px;left:-5px;width:15px;height:15px;background:#DB3E88;border-radius:50%}.hb-arm:after{content:'';position:absolute;bottom:0;left:-3px;width:11px;height:18px;background:#DB3E88;border-radius:3px}.hb-eq{display:flex;align-items:center;justify-content:center;gap:5px;height:44px;margin:8px auto 18px}.hb-eq i{width:7px;height:36px;border-radius:6px;background:linear-gradient(#F8C2D9,#DB3E88);box-shadow:0 0 9px #DB3E88;animation:hb-beat .9s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes hb-spin{to{transform:rotate(360deg)}}@keyframes hb-beat{from{transform:scaleY(.18)}to{transform:scaleY(1)}}body.effects-off .hb-record,body.effects-off .hb-eq i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.hb-record,.hb-eq i{animation:none!important}}
+.hb-turntable{position:relative;width:min(280px,90%);aspect-ratio:1.25;margin:18px auto;background:linear-gradient(145deg,#54203c,#180b15);border:2px solid #DB3E88;border-radius:18px;box-shadow:0 0 22px #db3e8866;display:grid;place-items:center;overflow:hidden}.hb-record{width:72%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#130b14 0 3px,#422035 4px 5px);border:2px solid #F48CB8;display:grid;place-items:center;animation:hb-spin 9s linear infinite;box-shadow:0 0 12px #000}.hb-label{width:38%;aspect-ratio:1;border-radius:50%;background:#DB3E88;display:grid;place-items:center;border:2px solid #F8C2D9}.hb-label svg{width:80%;height:80%}.hb-arm{position:absolute;right:8%;top:12%;width:5px;height:57%;background:#F8C2D9;transform:rotate(24deg);transform-origin:top;border-radius:5px;box-shadow:0 0 7px #DB3E88}.hb-arm:before{content:'';position:absolute;top:-5px;left:-5px;width:15px;height:15px;background:#DB3E88;border-radius:50%}.hb-arm:after{content:'';position:absolute;bottom:0;left:-3px;width:11px;height:18px;background:#DB3E88;border-radius:3px}.hb-eq{display:flex;align-items:center;justify-content:center;gap:5px;height:44px;margin:8px auto 18px}.hb-eq i{width:7px;height:36px;border-radius:6px;background:linear-gradient(#F8C2D9,#DB3E88);box-shadow:0 0 9px #DB3E88;transform:scaleY(.18)}.hb-player.is-spotify-playing .hb-eq i{animation:hb-beat .9s ease-in-out infinite alternate;animation-delay:var(--d)}#hb-spotify iframe{border:0;border-radius:12px;width:100%}@keyframes hb-spin{to{transform:rotate(360deg)}}@keyframes hb-beat{from{transform:scaleY(.18)}to{transform:scaleY(1)}}body.effects-off .hb-record{animation-play-state:paused}body.effects-off .hb-player.is-spotify-playing .hb-eq i{animation:none}@media(prefers-reduced-motion:reduce){.hb-record,.hb-eq i{animation:none!important}}
 </style>
 <style id="hb-tab-upgrades">
 #info .tab-button{position:relative;border-radius:12px;transition:filter .3s,background .3s,box-shadow .3s}
@@ -507,7 +507,7 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
 
 
         <h3 class="hb-player-heading">♫ Now Playing ♫</h3>
-        <iframe title="HauntedBunnii Spotify playlist and playback controls" style="border:0;border-radius:12px;width:100%;" src="https://open.spotify.com/embed/playlist/0s54WgnJLDM5rYI1bOdC1a?theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+        <div id="hb-spotify"><iframe title="HauntedBunnii Spotify playlist and playback controls" style="border:0;border-radius:12px;width:100%;" src="https://open.spotify.com/embed/playlist/0s54WgnJLDM5rYI1bOdC1a?theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
         <p><small>♡ Get cozy and enjoy the music ♡</small></p>
         <a href="https://open.spotify.com/playlist/0s54WgnJLDM5rYI1bOdC1a" target="_blank" rel="noopener noreferrer" style="color:#F48CB8">Open playlist in Spotify ↗</a>
         <p style="margin-bottom:0"><a id="apple-music-playlist" href="https://music.apple.com/us/playlist/streaming/pl.u-b3b88LgTKWlaR2W" target="_blank" rel="noopener noreferrer" style="color:#F48CB8;text-decoration:underline;text-underline-offset:.15em">Open playlist on Apple Music</a></p>
@@ -878,5 +878,37 @@ function next(){const src=images[order[cursor++%order.length]];return src;}
 for(let i=0;i<count;i++){const img=document.createElement('img');img.className='hb-dog-particle';img.alt='';img.draggable=false;img.decoding='async';img.src=next();const duration=17+Math.random()*14;img.style.left=(3+Math.random()*89)+'%';img.style.setProperty('--dog-size',((mobile?38:48)+Math.random()*(mobile?22:34))+'px');img.style.setProperty('--dog-duration',duration+'s');img.style.setProperty('--dog-delay',(-Math.random()*duration)+'s');img.addEventListener('animationiteration',()=>{img.src=next()});layer.append(img);}
 })();
 </script>
+<script>
+(() => {
+  const mount = document.getElementById('hb-spotify');
+  const player = mount.closest('.hb-player');
+  const original = mount.querySelector('iframe');
+  const setPlaying = playing => player.classList.toggle('is-spotify-playing', playing);
+
+  // Use the embedded player's state, not other audio or a timer.
+  window.onSpotifyIframeApiReady = api => {
+    if (!original.isConnected) return;
+    try {
+      api.createController(original, {
+        url: original.src.replace('/embed/playlist/', '/playlist/'),
+        width: '100%',
+        height: 352
+      }, controller => {
+        const frame = mount.querySelector('iframe');
+        if (frame) frame.title = original.title;
+        controller.addListener('playback_update', ({ data } = {}) => {
+          const ended = data?.duration > 0 && data.position >= data.duration;
+          setPlaying(data?.isPaused === false && data.isBuffering === false && !ended);
+        });
+        controller.addListener('error', () => setPlaying(false));
+      });
+    } catch {
+      if (!original.isConnected) mount.replaceChildren(original);
+      setPlaying(false);
+    }
+  };
+})();
+</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
