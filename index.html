@@ -432,6 +432,14 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
 #games .hb-game-title{margin:3px 0 2px;font-size:.83rem;line-height:1.35}
 #games .hb-game-version{display:block;color:#F8C2D9;font:400 .72rem/1.35 system-ui,sans-serif}
 </style>
+<style id="hb-announcements-style">
+#hb-announcements{margin:16px 0;text-align:left;padding:clamp(12px,3vw,20px);border:1px solid #DB3E88;border-radius:17px;background:#250f23;box-shadow:0 0 16px #db3e8836}
+#hb-announcements h3{margin:0 0 4px;color:#F8C2D9;text-align:center}
+#hb-announcements .hb-ann-note,#hb-announcements .hb-ann-discord{text-align:center;margin:5px 0;color:#F8C2D9;font:400 .92rem/1.45 system-ui,sans-serif}
+#hb-announcements .hb-ann-item{padding:10px 12px;margin:8px 0;border:1px solid #7f375e;border-radius:10px;background:#180b15;color:#fff1f8;font:400 .94rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+#hb-announcements .hb-ann-item p{white-space:pre-wrap;margin:5px 0 0}#hb-announcements time{color:#F48CB8;font-size:.85rem}
+#hb-announcements [hidden]{display:none!important}#hb-announcements a{display:inline-flex;align-items:center;min-height:44px;color:#F8C2D9}
+</style>
 </head>
 
 <body>
@@ -492,6 +500,12 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
         <div class="schedule-row"><span>♱ Wednesday</span><time datetime="21:00">9:00 PM</time></div>
         <div class="schedule-row"><span>♱ Saturday</span><time datetime="23:30">11:30 PM</time></div>
         <div class="schedule-row"><span>♱ Sunday</span><time datetime="23:30">11:30 PM</time></div>
+<section id="hb-announcements" aria-labelledby="hb-ann-title" data-feed="https://hauntedbunnii-announcement-feed.limberivy4.chatgpt.site/announcements.json">
+  <h3 id="hb-ann-title">♱ Announcements ♱</h3>
+  <p class="hb-ann-note" id="hb-ann-status" role="status">No new announcements yet.</p>
+  <div id="hb-ann-posts"></div>
+  <p class="hb-ann-discord"><a href="https://discord.com/channels/1305054385868378193/1580806756827791562" target="_blank" rel="noopener noreferrer">Open Discord announcements</a></p>
+</section>
         <div class="haunt-card"><div>Next scheduled haunt</div><div class="hb-count-ring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="96" fill="none" stroke="#45152e" stroke-width="7"/><circle id="hb-ring-progress" cx="110" cy="110" r="96" fill="none" stroke="#DB3E88" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 110 110)"/></svg><p id="countdown">--:--:--</p></div><p id="next-local"></p></div>
         <div class="haunt-clocks"><div><small>♡ Your local time</small><time id="visitor-clock">--:--</time><small id="visitor-zone"></small></div><div><small>☾ Bunnii’s time</small><time id="bunnii-clock">--:--</time><small>Eastern Time</small></div></div>
         <p class="schedule-note">♡ Times shown in your local time zone ♡</p>
@@ -910,5 +924,34 @@ for(let i=0;i<count;i++){const img=document.createElement('img');img.className='
 })();
 </script>
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<script id="hb-announcements-script">
+(() => {
+ const section = document.getElementById('hb-announcements'), url = section.dataset.feed;
+ if (!url) return;
+ const status = document.getElementById('hb-ann-status'), list = document.getElementById('hb-ann-posts');
+ async function refresh() {
+   try {
+     const r = await fetch(url,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(28000)});
+     if (!r.ok) throw Error('Feed unavailable');
+     const d = await r.json();
+     if (!Array.isArray(d.posts)) throw Error('Invalid feed');
+     const orders = d.posts.filter(x => typeof x?.text === 'string' && x.text.trim() && typeof x.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.date)).slice(0,5);
+     const cards = orders.map(x => {
+       const card = document.createElement('article'); card.className = 'hb-ann-item';
+       const time = document.createElement('time'); time.dateTime = x.date;
+       time.textContent = new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(x.date+'T00:00:00Z'));
+       const copy = document.createElement('p'); copy.textContent = x.text.slice(0,1600); card.append(time,copy);
+       return card;
+     });
+     list.replaceChildren(...cards);
+     status.textContent = cards.length ? '' : 'No new announcements yet.';
+   } catch {
+     list.replaceChildren();
+     status.textContent = 'Announcements are temporarily unavailable. Check Discord for the latest.';
+   }
+ }
+ refresh(); setInterval(() => {if (!document.hidden) refresh();},60000);
+})();
+</script>
 </body>
 </html>
