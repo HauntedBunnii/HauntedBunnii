@@ -22,7 +22,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 client = urllib.request.build_opener(NoRedirect)
 
 def request(url, headers=None, body=None, limit=16384):
-    req = urllib.request.Request(url, data=body, headers=headers or {})
+    req = urllib.request.Request(url, data=body, headers={"User-Agent":"HauntedBunnii-Studio-Publisher/1.0 (GitHub Actions)", **(headers or {})})
     try:
         with client.open(req, timeout=42) as r:
             content = r.read(limit + 1)
@@ -30,6 +30,14 @@ def request(url, headers=None, body=None, limit=16384):
                 raise RuntimeError("Studio response exceeded its allowed size")
             return r.status, content
     except urllib.error.HTTPError as error:
+        body = error.read(1600).decode("utf-8", errors="ignore").lower()
+        if error.code in (401, 403, 503):
+            kind = error.headers.get("Content-Type", "").split(";")[0]
+            challenge = error.headers.get("cf-mitigated", "").lower() == "challenge" or "just a moment" in body
+            gate = "log in to access" in body or "sign in required" in body
+            if not re.fullmatch(r"[a-z0-9/+.\-]{0,80}", kind):
+                kind = "unknown"
+            print(f"HTTP {error.code}; content type={kind or 'unknown'}; interactive challenge={challenge}; sign-in gate={gate}")
         return error.code, b""
 
 def get_token():
