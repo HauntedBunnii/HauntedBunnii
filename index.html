@@ -440,6 +440,14 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
 #hb-announcements .hb-ann-item p{white-space:pre-wrap;margin:5px 0 0}#hb-announcements time{color:#F48CB8;font-size:.85rem}
 #hb-announcements [hidden]{display:none!important}#hb-announcements a{display:inline-flex;align-items:center;min-height:44px;color:#FDAECC}
 </style>
+<style id="hb-song-request-style">
+  .hb-song-request{box-sizing:border-box;max-width:38rem;margin:.9rem auto;padding:clamp(.8rem,3vw,1.3rem);border:1px solid #db3e88;border-radius:14px;background:#28101f;color:#ffe4f0;text-align:center;overflow-wrap:anywhere;}
+  .hb-song-request h3{margin:0 0 .55rem;color:#fe8cc0;font-size:clamp(1.06rem,3.5vw,1.35rem);}
+  .hb-song-request p{margin:.5rem 0;color:#ffe4f0;font-size:.95rem;line-height:1.55;}
+  .hb-song-request .hb-song-request-link{color:#fe8cc0;text-decoration:underline;text-underline-offset:.2em;}
+  .hb-song-request .hb-song-request-link:hover{background:#4b1d36;color:#fff0f8;}
+  .hb-song-request .hb-song-request-link:focus-visible{outline:2px solid #fff0f8;outline-offset:3px;}
+</style>
 </head>
 
 <body>
@@ -522,6 +530,11 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
 
         <h3 class="hb-player-heading">♫ Now Playing ♫</h3>
         <div id="hb-spotify"><iframe title="HauntedBunnii Spotify playlist and playback controls" style="border:0;border-radius:12px;width:100%;" src="https://open.spotify.com/embed/playlist/0s54WgnJLDM5rYI1bOdC1a?theme=0" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
+        <aside class="hb-song-request" aria-labelledby="hb-song-request-title">
+          <h3 id="hb-song-request-title">♡ Request a Song ♡</h3>
+          <p>Got a song that belongs on the stream playlist, little ghosties? Head to <strong><a class="hb-song-request-link" href="https://discord.com/channels/1305054385868378193/1417179739713441862" target="_blank" rel="noopener noreferrer">#haunted-melodies</a></strong> in Discord, tap the song request button, and paste your Spotify song link.</p>
+          <p>If the server owner or an admin approves it, we’ll add it to the playlist. You can find approved requests in the <strong>Approved Songs</strong> thread.</p>
+        </aside>
         <p><small>♡ Get cozy and enjoy the music ♡</small></p>
         <a href="https://open.spotify.com/playlist/0s54WgnJLDM5rYI1bOdC1a" target="_blank" rel="noopener noreferrer" style="color:#F48CB8">Open playlist in Spotify ↗</a>
         <p style="margin-bottom:0"><a id="apple-music-playlist" href="https://music.apple.com/us/playlist/streaming/pl.u-b3b88LgTKWlaR2W" target="_blank" rel="noopener noreferrer" style="color:#F48CB8;text-decoration:underline;text-underline-offset:.15em">Open playlist on Apple Music</a></p>
