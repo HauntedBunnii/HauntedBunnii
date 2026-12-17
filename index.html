@@ -466,6 +466,9 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
     <h1>HAUNTEDBUNNII</h1>
 
     <p class="bio">Hello, little ghosties! ♡ I'm Bunnii!</p>
+<!-- hb-home-studio:start -->
+<script type="application/json" id="hb-home-studio-data">{"banner":{"enabled":false,"title":"","message":"","link":"","label":""},"clip":{"enabled":false,"title":"","url":"","thumbnail":""}}</script>
+<!-- hb-home-studio:end -->
 <p id="haunt-welcome"></p><div class="enchanted-controls"><button class="haunt-control" id="effects-switch" aria-pressed="true">✦ Particles on</button><button type="button" class="haunt-control" id="share-site">♡ Share website</button></div><p id="share-status" role="status" aria-live="polite"></p>
 
     <a id="quick-links" class="link" href="https://www.twitch.tv/hauntedbunnii" target="_blank" rel="noopener">
@@ -831,10 +834,57 @@ const slots=[[2,21,0],[3,21,0],[6,23,30],[0,23,30]];
 const localFmt=new Intl.DateTimeFormat(undefined,{weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
 const localClockFmt=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',hour12:true});
 const localDayFmt=new Intl.DateTimeFormat(undefined,{weekday:'long'});
-function upcoming(now){const p=parts(new Date(now));const found=[];for(let i=0;i<8;i++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+i));const slot=slots.find(s=>s[0]===d.getUTCDay());if(slot){const t=eastern(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),slot[1],slot[2]);if(t>now)found.push({t,day:slot[0]});}}return found;}
-function todaySlots(now){const p=parts(new Date(now)), local=new Date(now), found=new Map();for(let i=-2;i<=2;i++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+i));const slot=slots.find(s=>s[0]===d.getUTCDay());if(!slot)continue;const t=eastern(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),slot[1],slot[2]);const v=new Date(t);if(v.getFullYear()===local.getFullYear()&&v.getMonth()===local.getMonth()&&v.getDate()===local.getDate())found.set(slot[0],{t,day:slot[0]});}return found;}
+const hbScheduleOverrides=[];
+
+const hbEasternDate=d=>d.toISOString().slice(0,10);
+const hbLocalDay=d=>{const p=parts(d);return new Date(Date.UTC(p.year,p.month-1,p.day));};
+const hbActual=(date,time)=>eastern(...date.split('-').map(Number),...time.split(':').map(Number));
+const hbSkip=new Set(hbScheduleOverrides.filter(o=>o.kind!=='extra').map(o=>o.date));
+const hbSpecial=hbScheduleOverrides.filter(o=>o.kind!=='cancel').map(o=>({t:hbActual(o.to||o.date,o.time),day:-1,kind:o.kind}));
+const hbDayCache=new Map();
+function hbRegular(d){
+ const date=hbEasternDate(d);
+ if(hbDayCache.has(date))return hbDayCache.get(date);
+ const slot=slots.find(s=>s[0]===d.getUTCDay());
+ const item=!slot||hbSkip.has(date)?null:{t:eastern(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),slot[1],slot[2]),day:slot[0]};
+ if(hbDayCache.size>=120)hbDayCache.clear();
+ hbDayCache.set(date,item);return item;
+}
+function upcoming(now){
+ const base=hbLocalDay(new Date(now)).getTime(),found=[];
+ const horizon=8+7*hbSkip.size;
+ for(let i=0;i<horizon;i++){
+  const item=hbRegular(new Date(base+i*86400000));
+  if(item&&item.t>now)found.push(item);
+ }
+ for(const item of hbSpecial)if(item.t>now&&item.t<base+horizon*86400000+8*3600000&&!found.some(x=>x.t===item.t))found.push(item);
+ return found.sort((a,b)=>a.t-b.t);
+}
+let hbNoticeDay='';
+function hbPaintOverrides(now){
+ if(!hbScheduleOverrides.length)return;
+ const today=hbEasternDate(hbLocalDay(new Date(now)));
+ if(today===hbNoticeDay)return;hbNoticeDay=today;
+ let box=document.getElementById('hb-schedule-overrides');
+ if(!box){box=document.createElement('div');box.id='hb-schedule-overrides';document.getElementById('schedule-heading').after(box);}
+ box.replaceChildren();
+ const changes=hbScheduleOverrides.filter(o=>o.date>=today||o.to>=today).sort((a,b)=>a.date.localeCompare(b.date));
+ box.hidden=!changes.length;
+ if(!changes.length)return;
+ const list=document.createElement('ul');list.style.cssText='padding:0 0 0 1.4em;text-align:left';
+ const title=document.createElement('strong');title.textContent='One-off schedule changes';box.append(title,list);
+ box.style.cssText='margin:12px 0;padding:12px;border:1px solid #db3e88;border-radius:12px;background:#180b15cc';
+ const dateLabel=date=>new Intl.DateTimeFormat(undefined,{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}).format(new Date(date+'T12:00:00Z'));
+ const eventLabel=t=>new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(t);
+ for(const o of changes){const li=document.createElement('li');
+  li.textContent=o.kind==='cancel'?'Canceled: '+dateLabel(o.date)+' (Bunnii’s schedule)':o.kind==='move'?'Moved from '+dateLabel(o.date)+' to '+eventLabel(hbActual(o.to,o.time)):'Bonus stream: '+eventLabel(hbActual(o.date,o.time));
+  list.append(li);
+ }
+}
+
+function todaySlots(now){const base=hbLocalDay(new Date(now)).getTime(),local=new Date(now),found=new Map();for(let i=-2;i<=2;i++){const item=hbRegular(new Date(base+i*86400000));if(!item)continue;const v=new Date(item.t);if(v.getFullYear()===local.getFullYear()&&v.getMonth()===local.getMonth()&&v.getDate()===local.getDate())found.set(item.day,item);}return found;}
 const rows=[...document.querySelectorAll('.schedule-row')];rows.forEach(r=>{const e=document.createElement('small');e.className='local-time';r.querySelector('span').append(e);const badge=document.createElement('small');badge.className='today-stream-label';badge.textContent='✦ TODAY’S STREAM';badge.hidden=true;r.querySelector('span').append(badge);const stars=document.createElement('div');stars.className='hb-stream-stars';stars.setAttribute('aria-hidden','true');stars.innerHTML='<i>✦</i><i>✧</i><i>✦</i>';stars.hidden=true;r.append(stars)});
-function tick(){const now=Date.now(), list=upcoming(now), next=list[0];if(!next)return;let n=Math.max(0,Math.ceil((next.t-now)/1000));const pad=v=>String(v).padStart(2,'0');$('countdown').textContent=`${pad(Math.floor(n/3600))}:${pad(Math.floor(n/60)%60)}:${pad(n%60)}`;$('next-local').textContent=localFmt.format(next.t)+' (your time)';const previous=upcoming(now-8*86400000).concat(upcoming(now-4*86400000)).filter(x=>x.t<=now).sort((a,b)=>b.t-a.t)[0];const fraction=previous?Math.max(0,Math.min(1,(now-previous.t)/(next.t-previous.t))):0;$('hb-ring-progress').setAttribute('stroke-dashoffset',String(100*(1-fraction)));const today=todaySlots(now);rows.forEach((r,i)=>{r.classList.toggle('next-stream',slots[i][0]===next.day);r.querySelector('.hb-stream-stars').hidden=!list.some(x=>x.day===slots[i][0]);const current=today.get(slots[i][0]);r.classList.toggle('today-stream',!!current);r.querySelector('.today-stream-label').hidden=!current;const x=current||list.find(x=>x.day===slots[i][0]);if(x){const date=new Date(x.t);r.querySelector('.local-time').textContent=localFmt.format(x.t)+' local';r.querySelector('span').firstChild.textContent='♱ '+localDayFmt.format(date);const time=r.querySelector('time');time.textContent=localClockFmt.format(date);time.dateTime=date.toISOString();}});}tick();setInterval(tick,1000);
+function tick(){const now=Date.now();hbPaintOverrides(now);const list=upcoming(now), next=list[0];if(!next)return;let n=Math.max(0,Math.ceil((next.t-now)/1000));const pad=v=>String(v).padStart(2,'0');$('countdown').textContent=`${pad(Math.floor(n/3600))}:${pad(Math.floor(n/60)%60)}:${pad(n%60)}`;$('next-local').textContent=localFmt.format(next.t)+' (your time)'+(next.kind==='extra'?' · Bonus stream':next.kind==='move'?' · Rescheduled':'');const previous=upcoming(now-8*86400000).concat(upcoming(now-4*86400000)).filter(x=>x.t<=now).sort((a,b)=>b.t-a.t)[0];const fraction=previous?Math.max(0,Math.min(1,(now-previous.t)/(next.t-previous.t))):0;$('hb-ring-progress').setAttribute('stroke-dashoffset',String(100*(1-fraction)));const today=todaySlots(now);rows.forEach((r,i)=>{r.classList.toggle('next-stream',slots[i][0]===next.day);r.querySelector('.hb-stream-stars').hidden=!list.some(x=>x.day===slots[i][0]);const current=today.get(slots[i][0]);r.classList.toggle('today-stream',!!current);r.querySelector('.today-stream-label').hidden=!current;const x=current||list.find(x=>x.day===slots[i][0]);if(x){const date=new Date(x.t);r.querySelector('.local-time').textContent=localFmt.format(x.t)+' local';r.querySelector('span').firstChild.textContent='♱ '+localDayFmt.format(date);const time=r.querySelector('time');time.textContent=localClockFmt.format(date);time.dateTime=date.toISOString();}});}tick();setInterval(tick,1000);
 
 })();
 </script>
