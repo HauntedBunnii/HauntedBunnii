@@ -1,3 +1,11 @@
+import base64
+import hashlib
+import http.client
+import ipaddress
+import socket
+import tempfile
+from io import BytesIO
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -85,6 +93,135 @@ def finish(token, job, state, commit=None):
     if code not in (200, 204):
         raise RuntimeError(f"Studio could not record the result (HTTP {code})")
 
+ICON_FILES = {
+    180: "hauntedbunnii-touch.png",
+    192: "hauntedbunnii-icon-192.png",
+    512: "hauntedbunnii-icon-512.png",
+}
+MAX_PROFILE = 10 * 1024 * 1024
+
+class ProfileImage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.sources = []
+
+    def handle_starttag(self, tag, fields):
+        attrs = dict(fields)
+        if tag == "img" and "profile" in (attrs.get("class") or "").split():
+            self.sources.append(attrs.get("src"))
+
+
+def download_profile(url):
+    for _ in range(4):
+        u = urllib.parse.urlsplit(url)
+        if (u.scheme != "https" or not u.hostname or u.username or u.password
+                or u.port not in (None, 443) or not re.fullmatch(r"[A-Za-z0-9.-]+", u.hostname)):
+            raise RuntimeError("The profile picture must use a public HTTPS image URL")
+        addresses = {v[4][0] for v in socket.getaddrinfo(u.hostname, 443, type=socket.SOCK_STREAM)}
+        if not addresses or any(not ipaddress.ip_address(a).is_global for a in addresses):
+            raise RuntimeError("The profile picture URL must resolve to a public address")
+        addr = sorted(addresses, key=lambda a: (":" in a, a))[0]
+        connection = http.client.HTTPSConnection(u.hostname, timeout=8)
+        connection._create_connection = lambda address, timeout=None, source_address=None: socket.create_connection(
+            (addr, 443), timeout, source_address
+        )
+        try:
+            path = urllib.parse.urlunsplit(("", "", u.path or "/", u.query, ""))
+            connection.request("GET", path, headers={"User-Agent": "HauntedBunnii icon publisher"})
+            response = connection.getresponse()
+            if response.status in (301, 302, 303, 307, 308) and response.getheader("Location"):
+                url = urllib.parse.urljoin(url, response.getheader("Location"))
+                continue
+            if response.status != 200:
+                raise RuntimeError("The profile picture URL did not return an image")
+            data = response.read(MAX_PROFILE + 1)
+            if len(data) > MAX_PROFILE:
+                raise RuntimeError("The profile picture is larger than 10 MB")
+            return data
+        finally:
+            connection.close()
+    raise RuntimeError("The profile picture link redirected too many times")
+
+
+def profile_bytes(root, src):
+    if src.startswith("data:"):
+        match = re.fullmatch(r"data:image/(?:png|jpeg|webp|gif);base64,([a-zA-Z0-9+/=]+)", src)
+        if not match:
+            raise RuntimeError("The uploaded profile picture has an unsupported format")
+        data = base64.b64decode(match[1], validate=True)
+    elif src.startswith("https://"):
+        data = download_profile(src)
+    else:
+        u = urllib.parse.urlsplit(src)
+        p = (root / urllib.parse.unquote(u.path)).resolve()
+        if u.scheme or u.netloc or not p.is_relative_to(root.resolve()) or not p.is_file():
+            raise RuntimeError("The site's profile picture was not found")
+        if p.stat().st_size > MAX_PROFILE:
+            raise RuntimeError("The profile picture is larger than 10 MB")
+        data = p.read_bytes()
+    if not data or len(data) > MAX_PROFILE:
+        raise RuntimeError("The profile picture is empty or larger than 10 MB")
+    return data
+
+
+def profile_format(data):
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return "jpeg"
+    if data[:6] in (b"GIF87a", b"GIF89a"):
+        return "gif"
+    if data.startswith(b"RIFF") and data[8:12] == b"WEBP":
+        return "webp"
+    raise RuntimeError("The profile picture must be PNG, JPEG, WebP or GIF")
+
+
+def sync_profile_icons(root):
+    page = root / "index.html"
+    html = page.read_text(encoding="utf-8")
+    parser = ProfileImage()
+    parser.feed(html)
+    if len(parser.sources) != 1 or not parser.sources[0]:
+        raise RuntimeError("Could not find exactly one website profile picture")
+    source = profile_bytes(root, parser.sources[0])
+    kind = profile_format(source)
+    revision = hashlib.sha256(source).hexdigest()[:20]
+    with tempfile.TemporaryDirectory(prefix="hb-image-") as deps:
+        try:
+            from PIL import Image, ImageOps
+        except ImportError:
+            clean_env = {"PATH": os.environ["PATH"], "HOME": deps, "PIP_CONFIG_FILE": os.devnull}
+            subprocess.run(
+                [sys.executable, "-m", "pip", "--isolated", "install", "--disable-pip-version-check",
+                 "--no-deps", "--only-binary=:all:", "--index-url", "https://pypi.org/simple",
+                 "--target", deps, "Pillow==13.0.0"],
+                check=True, timeout=60, env=clean_env
+            )
+            sys.path.insert(0, deps)
+            from PIL import Image, ImageOps
+        with Image.open(BytesIO(source), formats=[kind.upper()]) as image:
+            if image.width > 8192 or image.height > 8192 or image.width * image.height > 24_000_000:
+                raise RuntimeError("The profile picture is too large to resize")
+            picture = ImageOps.exif_transpose(image).convert("RGBA")
+            for size, name in ICON_FILES.items():
+                icon = ImageOps.fit(picture, (size, size), method=Image.Resampling.LANCZOS)
+                icon.info.clear()
+                icon.save(root / name, format="PNG")
+    manifest_path = root / "hauntedbunnii.webmanifest"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for icon in manifest["icons"]:
+        original = icon["src"].split("?", 1)[0]
+        if Path(original).name in ICON_FILES.values():
+            icon["src"] = original + "?v=" + revision
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    touch = r'(\bhref="(?:\./)?hauntedbunnii-touch\.png)(?:\?[^"]*)?(")'
+    updated, count = re.subn(touch, lambda m: m[1] + "?v=" + revision + m[2], html)
+    if count != 1:
+        raise RuntimeError("Could not find the home-screen icon in the website layout")
+    page.write_text(updated, encoding="utf-8")
+    print("Home-screen icons synced to the website profile picture.")
+
+
 def package():
     root = Path("_studio_pages")
     root.mkdir()
@@ -99,10 +236,12 @@ def package():
         out = root / path
         out.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, out)
+    sync_profile_icons(root)
 
 def prepare(token):
     code, body = studio(token, "/job")
     job_id = ""
+    packaged = False
     if code == 200:
         data = json.loads(body)
         job_id, base, expected = (data[n] for n in ("id", "base", "result"))
@@ -120,6 +259,8 @@ def prepare(token):
             Path("index.html").write_bytes(html)
             if git("hash-object", "index.html") != expected:
                 raise RuntimeError("The downloaded page does not match the user's approved draft")
+            package()
+            packaged = True
             git("add", "--", "index.html")
             if git("diff", "--cached", "--name-only") != "index.html":
                 raise RuntimeError("Refusing to commit any file other than index.html")
@@ -128,7 +269,7 @@ def prepare(token):
     elif code != 204:
         raise RuntimeError(f"Could not check Studio for a queued edit (HTTP {code})")
     publish = bool(job_id) or os.environ["GITHUB_EVENT_NAME"] in ("workflow_dispatch", "push")
-    if publish:
+    if publish and not packaged:
         check_html(Path("index.html").read_bytes())
         package()
     output(publish="true" if publish else "false", job_id=job_id, commit=git("rev-parse", "HEAD"))
