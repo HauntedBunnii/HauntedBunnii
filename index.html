@@ -1083,7 +1083,7 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
 </div>
     <script>
 function openTab(event, tabName) {
-    const buttons = [...document.querySelectorAll('#info .tab-button')];
+    const buttons = [...document.querySelectorAll('#info .tab-button:not([data-hb-section-hidden])')];
     const next = buttons.findIndex(b => b.getAttribute('aria-controls') === tabName);
     const previous = buttons.findIndex(b => b.classList.contains('active'));
     if (next < 0 || next === previous) return;
@@ -1098,7 +1098,8 @@ function openTab(event, tabName) {
 }
 (() => {
     const info = document.getElementById('info');
-    const buttons = [...info.querySelectorAll('.tab-button')];
+    const buttons = [...info.querySelectorAll('.tab-button:not([data-hb-section-hidden])')];
+    if(!buttons.length)return;
     const current = () => buttons.findIndex(b => b.classList.contains('active'));
     const select = (i, focus=false) => {if(i<0 || i>=buttons.length)return;openTab(null,buttons[i].getAttribute('aria-controls'));if(focus)buttons[i].focus();};
     info.querySelector('.tab-buttons').addEventListener('keydown', e => {
@@ -1189,7 +1190,7 @@ function tick(){const now=Date.now();hbPaintOverrides(now);const list=upcoming(n
 </script>
 <script>
 (()=>{const $=id=>document.getElementById(id);const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('hb:'+k))??d}catch{return d}};const save=(k,v)=>{try{localStorage.setItem('hb:'+k,JSON.stringify(v))}catch{}};
-let effects=read('effects',true);function settings(){document.body.classList.toggle('effects-off',!effects);$('effects-switch').textContent=effects?'✦ Particles on':'✦ Particles off';$('effects-switch').setAttribute('aria-pressed',effects)}settings();$('effects-switch').onclick=()=>{effects=!effects;save('effects',effects);settings()};
+let effects=read('effects',true);function settings(){document.body.classList.toggle('effects-off',!effects);$('effects-switch').textContent=effects?'✦ Particles on':'✦ Particles off';$('effects-switch').setAttribute('aria-pressed',effects)}settings();$('effects-switch').onclick=()=>{effects=!effects;save('effects',effects);settings();document.dispatchEvent(new Event('hb:effects-changed'));};
 document.querySelectorAll('[data-secret]').forEach(b=>b.onclick=()=>{$('secret-message').hidden=false;$('secret-message').textContent=b.dataset.secret});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=0;document.addEventListener('pointermove',e=>{if(!effects||e.pointerType!=='mouse'||performance.now()-last<65)return;last=performance.now();let t=document.createElement('span');t.className='trail-star';t.textContent='✦';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';document.body.append(t);setTimeout(()=>t.remove(),650)});if('IntersectionObserver'in window){let observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal-enter');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.link,.haunt-card,.stream-schedule,.tab-buttons').forEach(e=>observer.observe(e))}}
 })();
@@ -1249,8 +1250,11 @@ const images=["hb-media/art-eb62baf07256461f.webp","hb-media/art-2f8cddc4169463e
 const order=images.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
 const mobile=matchMedia('(max-width: 600px)').matches;const count=mobile?7:12;let cursor=0;
 function next(){const src=images[order[cursor++%order.length]];return src;}
-hbAfterFirstPaint(()=>{
-for(let i=0;i<count;i++){const img=document.createElement('img');img.className='hb-dog-particle';img.alt='';img.draggable=false;img.decoding='async';img.src=next();const duration=17+Math.random()*14;img.style.left=(3+Math.random()*89)+'%';img.style.setProperty('--dog-size',((mobile?38:48)+Math.random()*(mobile?22:34))+'px');img.style.setProperty('--dog-duration',duration+'s');img.style.setProperty('--dog-delay',(-Math.random()*duration)+'s');img.addEventListener('animationiteration',()=>{img.src=next()});layer.append(img);}});
+let started=false;const enabled=()=>!document.body.classList.contains('effects-off');
+function startDogs(){
+if(started||!enabled())return;started=true;
+for(let i=0;i<count;i++){const img=document.createElement('img');img.className='hb-dog-particle';img.alt='';img.draggable=false;img.decoding='async';img.src=next();const duration=17+Math.random()*14;img.style.left=(3+Math.random()*89)+'%';img.style.setProperty('--dog-size',((mobile?38:48)+Math.random()*(mobile?22:34))+'px');img.style.setProperty('--dog-duration',duration+'s');img.style.setProperty('--dog-delay',(-Math.random()*duration)+'s');img.addEventListener('animationiteration',()=>{if(enabled())img.src=next()});layer.append(img);}}
+document.addEventListener('hb:effects-changed',startDogs);hbAfterFirstPaint(startDogs);
 })();
 </script>
 <script>
@@ -1479,7 +1483,7 @@ function hbCoverUrl(value){
  const targetId=()=>decodeURIComponent(location.hash.slice(1)||'home');
  const sync=(id,move=false)=>{
   const a=links.find(x=>x.getAttribute('href')==='#'+id), target=a&&document.getElementById(id);
-  if(!target)return false;
+  if(!target||getComputedStyle(a.closest('li')||a).display==='none')return false;
   if(a.dataset.sectionTab&&typeof openTab==='function')openTab(null,id);
   menu.querySelectorAll('a[href]').forEach(link=>link===a?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
   if(move){
