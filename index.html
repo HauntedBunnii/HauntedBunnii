@@ -451,6 +451,19 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
 <style id="hb-mobile-performance">
 @media(max-width:700px){#haunt-loader{display:none}}
 </style>
+<style id="hb-pet-album-style">#hb-pet-album-dialog{width:min(92vw,960px);max-height:92vh;max-height:92dvh;overflow:auto;box-sizing:border-box;padding:clamp(.7rem,2vw,1.4rem);background:#190910;color:#F8C2D9;border:2px solid #DB3E88;border-radius:18px;text-align:center}
+#hb-pet-album-dialog::backdrop{background:#080308e8}
+#hb-pet-album-dialog header{display:flex;align-items:center;justify-content:space-between;gap:.8rem;text-align:left}
+#hb-pet-album-dialog h2{margin:.2rem 0;font-size:clamp(1.05rem,4vw,1.65rem)}
+#hb-pet-album-dialog img{display:block;max-width:100%;width:auto;height:auto;max-height:55vh;max-height:55dvh;object-fit:contain;margin:.6rem auto;border-radius:10px}
+#hb-pet-album-dialog img[hidden],#hb-pet-album-dialog nav[hidden]{display:none}
+#hb-pet-album-dialog nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:.7rem}
+#hb-pet-album-dialog button,.hb-pet-album-trigger{min-height:44px;min-width:44px;padding:.35rem .75rem;cursor:pointer;border-radius:10px;border:1px solid #F48CB8;background:#210b17;color:#F8C2D9;font:inherit}
+#hb-pet-album-dialog button:focus-visible,.hb-pet-album-trigger:focus-visible,#pets .goth-photo img:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#hb-pet-album-dialog p{margin:.45rem 0;overflow-wrap:anywhere}
+#hb-pet-album-dialog [data-pet-album-caption]{margin-inline:auto;max-width:68ch}
+#pets .goth-photo img[aria-haspopup=dialog]{cursor:zoom-in}
+.hb-pet-album-trigger{display:block;margin:.35rem auto 0;font:14px/1.25 Arial,sans-serif}</style>
 </head>
 
 <body>
@@ -904,7 +917,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let last=0;document.
 <nav class="mobile-haunt-nav" aria-label="Quick navigation"><a href="#home"><b>⌂</b>Home</a><a href="#quick-links"><b>♡</b>Links</a><a href="#photos"><b>❦</b>Photos</a><a href="#streams"><b>☾</b>Streams</a><button type="button" id="mobile-more" aria-expanded="false" aria-controls="mobile-menu"><b>✦</b>More</button><div id="mobile-menu" hidden><a href="#info">♡ About &amp; FAQ</a><a href="#pets">🐾 Dory &amp; Gator</a><a href="#birthday">♡ Birthday</a><a href="#melodies">♫ Music</a></div></nav>
 <dialog id="photo-viewer" aria-label="Enlarged photo"><button class="haunt-control" aria-label="Close photo">✕</button><img alt=""><p></p></dialog>
 <script>
-(()=>{const viewer=document.getElementById('photo-viewer');let previous;function openPhoto(img){if(img.hidden||!img.naturalWidth)return;previous=img;viewer.querySelector('img').src=img.currentSrc||img.src;viewer.querySelector('img').alt=img.alt;viewer.querySelector('p').textContent=img.alt;viewer.showModal()}document.querySelectorAll('.goth-photo img, #setup .hb-gear-photo img, #games .hb-game-cover').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge '+img.alt);img.addEventListener('click',()=>openPhoto(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(img)}})});viewer.querySelector('button').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});viewer.addEventListener('close',()=>previous?.focus());
+(()=>{const viewer=document.getElementById('photo-viewer');let previous;function openPhoto(img){if(img.hidden||!img.naturalWidth)return;previous=img;viewer.querySelector('img').src=img.currentSrc||img.src;viewer.querySelector('img').alt=img.alt;viewer.querySelector('p').textContent=img.alt;viewer.showModal()}document.querySelectorAll('.goth-photo img:not(#pets img), #setup .hb-gear-photo img, #games .hb-game-cover').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge '+img.alt);img.addEventListener('click',()=>openPhoto(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(img)}})});viewer.querySelector('button').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});viewer.addEventListener('close',()=>previous?.focus());
 // Set birthday month (1–12) and day (1–31) below. Leave null until known.
 const birthdayMonth=8, birthdayDay=20;
 function birthdayTick(){if(!birthdayMonth||!birthdayDay)return;const now=new Date();let year=now.getFullYear();let next=new Date(year,birthdayMonth-1,birthdayDay);if(next.getMonth()!==birthdayMonth-1||next.getDate()!==birthdayDay)return;const out=document.getElementById('birthday-countdown');document.getElementById('birthday-date').textContent=next.toLocaleDateString(undefined,{month:'long',day:'numeric'});if(now.getMonth()===birthdayMonth-1&&now.getDate()===birthdayDay){out.textContent='Happy Birthday, Bunnii! ♡';return}if(next<now)next=new Date(year+1,birthdayMonth-1,birthdayDay);let sec=Math.max(0,Math.floor((next-now)/1000));out.textContent=Math.floor(sec/86400)+'d '+Math.floor(sec%86400/3600)+'h '+Math.floor(sec%3600/60)+'m '+sec%60+'s'}birthdayTick();setInterval(birthdayTick,1000);
@@ -1020,6 +1033,81 @@ for(let i=0;i<count;i++){const img=document.createElement('img');img.className='
    }
  }
  refresh(); setInterval(() => {if (!document.hidden) refresh();},60000);
+})();
+</script>
+<dialog id="hb-pet-album-dialog" aria-labelledby="hb-pet-album-title"><div><header><h2 id="hb-pet-album-title">Pet photos</h2><button type="button" data-pet-album-close aria-label="Close photo album" autofocus>✕</button></header><img data-pet-album-image alt="" hidden><p data-pet-album-state role="status" aria-live="polite"></p><p data-pet-album-caption></p><nav aria-label="Album photos" hidden><button type="button" data-pet-album-previous aria-label="Previous photo">‹ Previous</button><button type="button" data-pet-album-next aria-label="Next photo">Next ›</button></nav></div></dialog>
+<script id="hb-pet-album-script">
+(()=>{
+ const dialog=document.getElementById('hb-pet-album-dialog'),root=document.getElementById('pets');
+ if(!dialog||!root||typeof dialog.showModal!=='function')return;
+ const $=selector=>dialog.querySelector(selector);
+ const image=$('[data-pet-album-image]'),heading=$('#hb-pet-album-title'),description=$('[data-pet-album-caption]'),state=$('[data-pet-album-state]'),nav=$('nav');
+ const close=$('[data-pet-album-close]'),previous=$('[data-pet-album-previous]'),next=$('[data-pet-album-next]');
+ let slides=[],index=0,trigger=null,pet='';
+ const safeSource=src=>{
+  if(typeof src!=='string'||!src.trim())return '';
+  if(src.length<=850000&&/^data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src))return src;
+  try{const u=new URL(src,document.baseURI);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}
+ };
+ const selected=()=>slides[index];
+ function redraw(){
+  const slide=selected(),position='Photo '+(index+1)+' of '+slides.length;
+  state.textContent=position;
+  description.textContent=slide.caption||'';
+  image.alt=slide.caption||pet+' photo '+(index+1);
+  image.hidden=false;
+  image.src=slide.image;
+ }
+ function move(step){
+  if(slides.length<2)return;
+  index=(index+step+slides.length)%slides.length;redraw();
+ }
+ image.onerror=()=>{if(dialog.open){image.hidden=true;state.textContent='Photo '+(index+1)+' of '+slides.length+' couldn’t load.';}};
+ image.onload=()=>{if(dialog.open)image.hidden=false;};
+ previous.onclick=()=>move(-1);next.onclick=()=>move(1);close.onclick=()=>dialog.close();
+ dialog.addEventListener('keydown',event=>{
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+   event.preventDefault();move(event.key==='ArrowLeft'?-1:1);
+  }else if(slides.length>1&&(event.key==='Home'||event.key==='End')){
+   event.preventDefault();index=event.key==='Home'?0:slides.length-1;redraw();
+  }
+ });
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+ dialog.addEventListener('close',()=>{
+  image.hidden=true;image.removeAttribute('src');slides=[];if(trigger?.isConnected)trigger.focus();trigger=null;
+ });
+ for(const figure of root.querySelectorAll('figure')){
+  const cover=figure.querySelector('.goth-photo img'),label=figure.querySelector('figcaption');
+  if(!cover||!label)continue;
+  const name=label.textContent.trim();
+  const raw=figure.querySelector('script[data-hb-pet-album]');
+  let album={coverCaption:'',photos:[]};
+  if(raw)try{const parsed=JSON.parse(raw.textContent);if(Array.isArray(parsed.photos))album=parsed;}catch{}
+  const extras=album.photos.flatMap(x=>{
+   const source=safeSource(x?.image);
+   return source?[{image:source,caption:typeof x.caption==='string'?x.caption:''}]:[];
+  });
+  function open(from){
+   if(dialog.open)return;
+   const source=safeSource(cover.currentSrc||cover.getAttribute('src'));
+   const first=source?[{image:source,caption:typeof album.coverCaption==='string'?album.coverCaption:''}]:[];
+   slides=[...first,...extras];if(!slides.length)return;
+   pet=name;trigger=from;index=0;
+   heading.textContent=name+'’s photo album';nav.hidden=slides.length<2;
+   dialog.showModal();redraw();
+  }
+  cover.tabIndex=0;cover.setAttribute('role','button');cover.setAttribute('aria-haspopup','dialog');
+  cover.setAttribute('aria-label','Open '+name+'’s photo album');
+  cover.addEventListener('click',()=>open(cover));
+  cover.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();open(cover);}
+  });
+  if(extras.length){
+   const button=document.createElement('button');
+   button.type='button';button.className='hb-pet-album-trigger';button.textContent='View '+name+'’s album';
+   button.setAttribute('aria-haspopup','dialog');button.onclick=()=>open(button);label.insertAdjacentElement('afterend',button);
+  }
+ }
 })();
 </script>
 </body>
