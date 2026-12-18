@@ -464,6 +464,19 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
 #hb-pet-album-dialog [data-pet-album-caption]{margin-inline:auto;max-width:68ch}
 #pets .goth-photo img[aria-haspopup=dialog]{cursor:zoom-in}
 .hb-pet-album-trigger{display:block;margin:.35rem auto 0;font:14px/1.25 Arial,sans-serif}</style>
+<style id="hb-recent-songs-style">
+.hb-recent-songs{max-width:38rem;margin:1rem auto;padding:clamp(.85rem,3vw,1.3rem);border:1px solid #db3e88;border-radius:14px;background:#180b15cc;color:#ffe4f0;text-align:left;overflow-wrap:anywhere}
+.hb-recent-songs h3{margin:0;text-align:center;color:#fe8cc0;font-size:1.25rem}
+.hb-recent-caption,#hb-recent-status{text-align:center;font-size:.93rem;line-height:1.5}
+#hb-recent-list{list-style:none;padding:0;margin:0}
+#hb-recent-list li{padding:.75rem 0;border-bottom:1px solid #914361}
+#hb-recent-list li:last-child{border-bottom:0}
+.hb-recent-artist{display:block;margin:.15rem 0;color:#f6c4dc}
+.hb-recent-listen{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.hb-recent-listen a{display:inline-flex;align-items:center;min-height:40px;padding:0 .65rem;border-radius:.65rem;border:1px solid #914361;color:#fe8cc0;font-size:.82rem}
+.hb-recent-listen a:focus-visible{outline:2px solid #fff0f8;outline-offset:2px}
+.hb-recent-songs [hidden]{display:none!important}
+</style>
 </head>
 
 <body>
@@ -558,6 +571,12 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
         <a href="https://open.spotify.com/playlist/0s54WgnJLDM5rYI1bOdC1a" target="_blank" rel="noopener noreferrer" style="color:#F48CB8">Open playlist in Spotify ↗</a>
         <p style="margin-bottom:0"><a id="apple-music-playlist" href="https://music.apple.com/us/playlist/streaming/pl.u-b3b88LgTKWlaR2W" target="_blank" rel="noopener noreferrer" style="color:#F48CB8;text-decoration:underline;text-underline-offset:.15em">Open playlist on Apple Music</a></p>
         <p style="margin-bottom:0"><a id="youtube-music-playlist" href="https://music.youtube.com/playlist?list=PLDS2rFYHkgr4" target="_blank" rel="noopener noreferrer" style="color:#F48CB8;text-decoration:underline;text-underline-offset:.15em">Open playlist on YouTube Music</a></p>
+        <aside class="hb-recent-songs" id="recently-added" aria-labelledby="hb-recent-songs-title">
+          <h3 id="hb-recent-songs-title">♫ Recently Added ♫</h3>
+          <p class="hb-recent-caption">Fresh picks approved for the stream playlist.</p>
+          <p id="hb-recent-status" role="status">Loading recent songs…</p>
+          <ol id="hb-recent-list" hidden></ol>
+        </aside>
     </section>
     <div class="tab-section" id="info">
 
@@ -1108,6 +1127,54 @@ for(let i=0;i<count;i++){const img=document.createElement('img');img.className='
    button.setAttribute('aria-haspopup','dialog');button.onclick=()=>open(button);label.insertAdjacentElement('afterend',button);
   }
  }
+})();
+</script>
+<script id="hb-recent-songs-script">
+(()=>{
+ const panel=document.getElementById('recently-added'),list=document.getElementById('hb-recent-list'),status=document.getElementById('hb-recent-status');
+ if(!panel||!list||!status)return;
+ const feed='https://hauntedbunnii-announcement-feed.limberivy4.chatgpt.site/approved-songs.json';
+ const providers={spotify:['Spotify','https://open.spotify.com',/^\/track\/[A-Za-z0-9]{22}$/],apple:['Apple Music','https://music.apple.com',/^\/[a-z]{2}\/(?:song|album)\/(?:[^/]+\/)?\d{5,18}\/?$/],youtube:['YouTube Music','https://music.youtube.com',/^\/watch$/]};
+ let loading=false,signature=null,started=false;
+ const node=(tag,value)=>{const e=document.createElement(tag);if(value)e.textContent=value;return e;};
+ function href(value,key){
+  const [,origin,path]=providers[key];
+  let u;try{u=new URL(value);}catch{return '';}
+  return u.origin===origin&&!u.username&&!u.password&&path.test(u.pathname)?u.href:'';
+ }
+ async function loadRecent(){
+  if(loading||document.hidden)return;
+  loading=true;
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
+  try{
+   const res=await fetch(feed,{credentials:'omit',signal:ctrl.signal});
+   if(!res.ok)throw Error();
+   const payload=await res.json();if(!Array.isArray(payload.songs))throw Error();
+   const sig=JSON.stringify(payload.songs);
+   if(sig===signature){if(list.children.length)status.hidden=true;return;}
+   const fragment=document.createDocumentFragment();let count=0;
+   for(const song of payload.songs.slice(0,6)){
+    if(typeof song?.title!=='string'||typeof song?.artist!=='string'||!href(song?.links?.spotify,'spotify'))continue;
+    const row=node('li'),title=node('strong',song.title),artist=node('span',song.artist),links=node('div');artist.className='hb-recent-artist';links.className='hb-recent-listen';
+    for(const key of Object.keys(providers)){
+     const url=href(song.links[key],key);if(!url)continue;
+     const a=node('a',providers[key][0]);a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',song.title+' on '+providers[key][0]);links.append(a);
+    }
+    row.append(title,artist,links);fragment.append(row);count++;
+   }
+   list.replaceChildren(fragment);list.hidden=!count;status.hidden=!!count;
+   status.textContent=count?'':'No approved songs to show yet.';signature=sig;
+  }catch{if(!list.children.length){status.hidden=false;status.textContent='Recent songs couldn’t load right now.';}}
+  finally{clearTimeout(timer);loading=false;}
+ }
+ function start(){
+  if(started)return;started=true;loadRecent();setInterval(loadRecent,120000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadRecent();});
+ }
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start();}},{rootMargin:'260px'});
+  observer.observe(panel);
+ }else start();
 })();
 </script>
 </body>
