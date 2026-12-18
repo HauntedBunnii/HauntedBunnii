@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-BROKER = "https://hauntedbunnii-studio-publisher.limberivy4.chatgpt.site"
+BROKER = "https://hauntedbunnii-studio-publisher.lucovitchh.chatgpt.site"
 AUDIENCE = "https://hauntedbunnii-private-editor.limberivy4.chatgpt.site/publish/github-actions"
 SHA = re.compile(r"[a-f0-9]{40}\Z")
 JOB = re.compile(r"[a-f0-9-]{36}\Z")
