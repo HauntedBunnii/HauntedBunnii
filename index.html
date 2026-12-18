@@ -517,6 +517,142 @@ body.effects-off .hb-dog-particle{animation-play-state:paused!important}
 #hb-listen-on li{margin:0;padding:0}
 #hb-listen-on li a{min-height:44px;display:flex;align-items:center;box-sizing:border-box;width:100%;padding:.45rem .63rem;border-radius:.45rem;font-size:.94rem;text-decoration:none!important}
 #hb-listen-on li a:hover{background:#472137;text-decoration:underline!important}
+</style><style id="hb-site-polish-style">
+/* HauntedBunnii: unify information surfaces without changing art or ambience. */
+:root {
+  --hb-polish-panel: linear-gradient(155deg, #260f1dee 0%, #140a13f5 57%, #170b16ee 100%);
+  --hb-polish-inset: linear-gradient(155deg, #210e1bed, #140a14f4);
+  --hb-polish-line: #a64b748c;
+  --hb-polish-inner-line: #a64b745e;
+  --hb-polish-heading: #ffe4f0;
+  --hb-polish-subheading: #f8c2d9;
+  --hb-polish-depth: 0 10px 24px #08030863, inset 0 1px #fe8cc013;
+  --hb-polish-low: 0 4px 14px #08030845, inset 0 1px #fe8cc00e;
+}
+.stream-schedule,
+.haunt-card,
+#info .tab-content {
+  background: var(--hb-polish-panel);
+  border: 1px solid var(--hb-polish-line);
+  border-radius: 16px;
+  box-shadow: var(--hb-polish-depth);
+}
+.stream-schedule,
+.haunt-card { animation: none; }
+
+#info .tab-content.active {
+  animation: hbTabEnter .38s cubic-bezier(.2,.75,.25,1) both;
+}
+#info .tab-content::before,
+#info .tab-content::after {
+  opacity: .6;
+  text-shadow: 0 0 4px #db3e8850;
+}
+
+.stream-schedule .haunt-card,
+#hb-announcements,
+#melodies .hb-player,
+#melodies :is(.hb-song-request, .hb-recent-songs) {
+  background: var(--hb-polish-inset);
+  border: 1px solid var(--hb-polish-inner-line);
+  border-radius: 13px;
+  box-shadow: var(--hb-polish-low);
+}
+#info .hb-detail-card,
+#setup .hb-gear,
+.haunt-clocks > div,
+#hb-announcements .hb-ann-item,
+#hb-listen-on ul {
+  background: var(--hb-polish-inset);
+  border-color: var(--hb-polish-inner-line);
+  box-shadow: inset 0 1px #fe8cc00e;
+}
+#hb-listen-on > summary {
+  background: var(--hb-polish-inset);
+  border-color: var(--hb-polish-line);
+  color: var(--hb-polish-subheading);
+}
+#streams .schedule-row:not(.next-stream):not(.today-stream) {
+  border-bottom-color: var(--hb-polish-inner-line);
+}
+.stream-schedule h2,
+.haunt-card h2,
+#info .tab-content > h3 {
+  color: var(--hb-polish-heading);
+  font-size: clamp(1.18rem, 2.4vw, 1.47rem);
+  line-height: 1.3;
+  text-shadow: 0 1px 7px #db3e8840;
+}
+#hb-announcements h3,
+#melodies .hb-player-heading,
+#melodies .hb-song-request h3,
+#melodies .hb-recent-songs h3,
+#setup .hb-gear-group h4 {
+  color: var(--hb-polish-subheading);
+  text-shadow: 0 1px 5px #db3e8829;
+}
+
+/* Readable line lengths without changing the artwork, copy, or controls. */
+#home #info :is(#about, #socials, #rules, #faq) p,
+#home #melodies .hb-song-request p,
+#home #photos .hb-meet-bio {
+  max-inline-size: 58ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+/* Keep matching square portraits in flexible columns; taller bios do not offset the covers. */
+#home #pets .pet-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.7rem, 2.5vw, 1.5rem);
+  align-items: start;
+}
+#home #pets .pet-gallery > figure {
+  min-inline-size: 0;
+  margin: 0;
+}
+#home #pets .pet-gallery :is(figcaption, .hb-pet-bio) { overflow-wrap: anywhere; }
+#home #pets .pet-gallery figure p { max-inline-size: 38ch; line-height: 1.55; margin-inline: auto; }
+
+/* Widen only the pet pair to leave the compact width of the other sections intact. */
+@media (min-width: 761px) {
+  #home > #pets {
+    --hb-pet-panel-width: min(calc(100vw - 5rem), 42rem);
+    inline-size: max(100%, var(--hb-pet-panel-width));
+    margin-inline: min(0px, calc((100% - var(--hb-pet-panel-width)) / 2));
+  }
+}
+
+@media (max-width: 700px) {
+  /* Trim repeated space around section ornaments, while leaving card padding alone. */
+  #home > .tab-divider, #home > #info > .tab-divider { margin-block: .5rem; }
+  #home > :is(.haunt-card, .stream-schedule) { margin-block: .75rem; }
+  #home > #info { margin-block-start: .75rem; }
+  #home > .bio { margin-block-end: 1rem; }
+
+  /* Existing platform/nav buttons already meet this size; fill the gaps without
+     turning the inline Discord channel mention into a block. */
+  #home .enchanted-controls button,
+  #home #info .tab-button,
+  #home .hb-recent-listen a,
+  #home .hb-ann-discord a,
+  #photo-viewer button,
+  #haunt-tools button {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+  #home .hb-ann-discord a { display: inline-flex; align-items: center; }
+  #home #pets .hb-pet-album-trigger { max-inline-size: 100%; overflow-wrap: anywhere; }
+}
+
+/* At very narrow widths, let the album labels and portraits breathe. */
+@media (max-width: 360px) {
+  #home #pets .pet-gallery { grid-template-columns: minmax(0, 1fr); }
+  #home #pets .pet-gallery > figure { inline-size: min(100%, 17rem); margin-inline: auto; }
+}
+
 </style></head>
 
 <body><header id="hb-site-nav"><div class="hb-site-nav-wrap"><details id="hb-site-menu"><summary aria-label="Sections"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Website sections"><h2>On the site</h2><ul><li><a href="#home"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></a></li><li><a href="#quick-links"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"/></svg><span>Quick Links</span></a></li><li><a href="#photos"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10C5 7 5 3 7 3c2 0 3 4 3 6m4 0c0-2 1-6 3-6 2 0 2 4-1 7m-4-1c-5 0-8 3-8 6 0 4 4 6 8 6s8-2 8-6c0-3-3-6-8-6m-3 6h.01m6 0h.01m-4 2 1 1 1-1"/></svg><span>Meet Bunnii</span></a></li><li><a href="#pets"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2 0-3 2-6 4-1 1-1 4 1 4 2 0 3-1 5-1s3 1 5 1c2 0 2-3 1-4-3-2-4-4-6-4Z"/><circle cx="5" cy="10" r="1.5"/><circle cx="9" cy="6.5" r="1.5"/><circle cx="15" cy="6.5" r="1.5"/><circle cx="19" cy="10" r="1.5"/></svg><span>Dory &amp; Gator</span></a></li><li><a href="#streams"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7 3v4m10-4v4M3.5 10h17M12 13v4l2 1"/></svg><span>Stream Schedule</span></a></li><li><a href="#hb-announcements"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h5l8-4v12l-8-4H5zM8 14l1 5m11-9 2-1m-2 5 2 1"/></svg><span>Announcements</span></a></li><li><a href="#birthday"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16v7H4zM4 16l4 1 4-1 4 1 4-1M12 8v5m-2-7c0 1 1 2 2 2s2-1 2-2c0-1-2-3-2-3s-2 2-2 3Z"/></svg><span>Bunnii’s Birthday</span></a></li><li><a href="#melodies"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12M9 17c0 2-2 3-4 3-1 0-2-1-2-2s1-3 4-3c1 0 2 1 2 2Zm11-2c0 2-2 3-4 3-1 0-2-1-2-2s1-3 4-3c1 0 2 1 2 2Z"/></svg><span>Haunted Melodies</span></a></li><li><a href="#hb-song-request-title"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16V5l6-1v3l-6 1m0 8c0 2-2 3-4 3-1 0-2-1-2-2s1-3 4-3c1 0 2 1 2 2ZM5 5v6M2 8h6"/></svg><span>Request a Song</span></a></li><li><a href="#recently-added"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M4 5l1 2 2 1-2 1-1 2-1-2-2-1 2-1Z"/></svg><span>Recently Added</span></a></li></ul><h2>Get to know Bunnii</h2><ul><li><a href="#about" data-section-tab="1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg><span>About Me</span></a></li><li><a href="#socials" data-section-tab="1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="m8 11 8-4m-8 6 8 4"/></svg><span>Socials</span></a></li><li><a href="#rules" data-section-tab="1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 4-3 7-8 10-5-3-8-6-8-10V6zM8.5 12l2 2 4.5-4.5"/></svg><span>Rules</span></a></li><li><a href="#faq" data-section-tab="1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01"/></svg><span>FAQ</span></a></li><li><a href="#games" data-section-tab="1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10c3 0 5 4 4 8-.5 2-2 2-4 0l-1-1H8l-1 1c-2 2-3.5 2-4 0-1-4 1-8 4-8zm1 2v4m-2-2h4m6 0h.01m2 1h.01"/></svg><span>Favorite Games</span></a></li><li><a href="#setup" data-section-tab="1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4m-4 0h8"/></svg><span>Stream Setup</span></a></li></ul></nav></details><a class="hb-site-brand" href="#home"><span aria-hidden="true">☾</span>HauntedBunnii</a><span class="hb-site-sigil" aria-hidden="true">✦ ♡</span></div></header><div id="hb-site-nav-space" aria-hidden="true"></div>
