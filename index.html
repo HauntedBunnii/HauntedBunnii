@@ -853,14 +853,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 #home #info [role="tabpanel"] {
   background:var(--hb-glass-tint);
 }
-#home > #melodies {
+#home > :is(#photos,#pets,#streams,#birthday,#melodies) {
   background-color:var(--hb-glass-tint);
 }
 #home #info [role="tab"] {
   background:var(--hb-glass-tint);
 }
 #home > a.link,
-#home > #melodies,
+#home > :is(#photos,#pets,#streams,#birthday,#melodies),
 #home #info :is([role="tab"],[role="tabpanel"]) {
   -webkit-backdrop-filter:var(--hb-glass-blur);
   backdrop-filter:var(--hb-glass-blur);
