@@ -872,6 +872,25 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   #home{--hb-glass-tint:#190b16;--hb-glass-blur:none}
   #home #info [role="tab"][aria-selected="true"]{background:#40182f}
 }
+/* Match the inset cards without frosting over the vinyl, player controls, or artwork. */
+#home #streams #hb-announcements,
+#home #streams .haunt-clocks > div,
+#home #melodies > .hb-player,
+#home #melodies .hb-song-request,
+#home #melodies #recently-added,
+#home #melodies #hb-listen-on > :is(summary,ul){
+  background:rgba(20,0,10,.34);
+  -webkit-backdrop-filter:var(--hb-glass-blur);
+  backdrop-filter:var(--hb-glass-blur);
+}
+@media (prefers-reduced-transparency:reduce) {
+  #home #streams #hb-announcements,
+#home #streams .haunt-clocks > div,
+#home #melodies > .hb-player,
+#home #melodies .hb-song-request,
+#home #melodies #recently-added,
+#home #melodies #hb-listen-on > :is(summary,ul){background:#190b16}
+}
 </style>
 </head>
 
